@@ -1,0 +1,271 @@
+dataset,image,technique,slug,is_main,uiqm,uicm,uism,uiconm,uciqe,entropy,avg_gradient,colorfulness,brightness,contrast,improved_color,improved_contrast,improved_brightness,improved_visibility,improved_sharpness,improved_overall
+UODD,uodd_01.jpg,Original,original,False,2.53831,0.1916,5.91906,0.21956,0.42494,7.26444,3.39612,59.73073,167.57072,42.16002,,,,,,
+UODD,uodd_01.jpg,White Balance,white_balance,False,2.60296,2.35633,5.76719,0.23311,0.25475,7.03659,3.13554,24.4868,115.4482,35.5316,True,True,False,False,False,True
+UODD,uodd_01.jpg,Histogram Equalization,histogram_equalization,False,2.61575,0.63032,5.54649,0.26854,0.48563,7.14279,5.52777,61.1398,161.21489,69.86865,True,True,False,False,True,True
+UODD,uodd_01.jpg,CLAHE,clahe,False,2.9108,0.36426,6.21436,0.298,0.4487,7.53364,6.99552,61.195,157.98056,50.9396,True,True,False,True,True,True
+UODD,uodd_01.jpg,Gamma Correction,gamma,False,2.56062,0.32904,5.9291,0.22389,0.43326,7.27918,3.4449,61.2588,164.89821,42.54049,True,True,False,True,True,True
+UODD,uodd_01.jpg,Dehaze (UDCP),dehaze_udcp,False,2.70512,1.17354,5.99574,0.25214,0.46661,7.2179,3.79098,72.09373,146.3932,38.60942,True,True,False,False,True,True
+UODD,uodd_01.jpg,Fusion,fusion,False,2.92954,3.35556,6.35626,0.26792,0.33542,7.47692,6.68247,33.54106,125.04397,48.41923,True,True,False,True,True,True
+UODD,uodd_01.jpg,UODD Pipeline,uodd_pipeline,True,2.9662,2.31355,6.48542,0.27573,0.29379,7.49762,7.33582,23.42576,124.24735,47.94115,True,True,False,True,True,True
+UODD,uodd_01.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.97416,2.36095,6.43705,0.28158,0.28466,7.43957,5.19428,24.09798,125.30139,46.46627,True,True,False,True,True,True
+UODD,uodd_02.jpg,Original,original,False,3.39462,-0.03365,7.38064,0.34013,0.39085,7.3222,14.13735,49.8039,155.66258,40.12792,,,,,,
+UODD,uodd_02.jpg,White Balance,white_balance,False,3.48826,3.51797,7.36932,0.33924,0.2953,7.20483,13.36214,38.04398,118.90357,37.41826,True,False,False,False,False,True
+UODD,uodd_02.jpg,Histogram Equalization,histogram_equalization,False,3.37301,0.31884,7.94284,0.28487,0.44617,7.1013,24.59012,49.73644,158.36889,69.89693,True,False,False,False,True,False
+UODD,uodd_02.jpg,CLAHE,clahe,False,3.28186,0.16764,7.76274,0.27544,0.43715,7.72189,24.4556,50.87634,141.97804,56.85495,True,False,False,True,True,False
+UODD,uodd_02.jpg,Gamma Correction,gamma,False,3.3803,-0.04341,7.33741,0.33977,0.38367,7.31032,13.9795,49.55556,158.65187,39.72368,False,False,False,False,False,False
+UODD,uodd_02.jpg,Dehaze (UDCP),dehaze_udcp,False,3.43969,0.46078,7.53972,0.3357,0.43017,7.49445,16.9536,55.10217,144.74122,46.90571,True,False,False,True,True,True
+UODD,uodd_02.jpg,Fusion,fusion,False,3.46036,4.56872,8.05127,0.26682,0.35684,7.53069,24.96543,45.3485,118.57898,49.00991,True,False,False,True,True,True
+UODD,uodd_02.jpg,UODD Pipeline,uodd_pipeline,True,3.29757,3.22995,8.74625,0.17445,0.36913,7.87759,33.4234,34.95015,124.89262,65.43868,True,False,False,True,True,False
+UODD,uodd_02.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.52152,3.18463,8.17663,0.2845,0.32954,7.69278,21.43515,33.96225,124.93624,55.48101,True,False,False,True,True,True
+UODD,uodd_03.jpg,Original,original,False,3.15458,-0.99066,6.83528,0.32558,0.34885,7.04842,12.23015,55.58347,156.65055,35.62773,,,,,,
+UODD,uodd_03.jpg,White Balance,white_balance,False,3.31521,3.35791,6.86664,0.33362,0.28348,7.15856,14.03868,35.62599,133.65934,37.3402,True,True,False,True,True,True
+UODD,uodd_03.jpg,Histogram Equalization,histogram_equalization,False,3.31368,0.09921,7.53565,0.30364,0.39213,6.87826,27.18442,58.78922,156.83861,69.57544,True,False,False,False,True,True
+UODD,uodd_03.jpg,CLAHE,clahe,False,3.2667,-0.59343,7.17513,0.32574,0.37268,7.53748,25.82518,59.61452,147.12206,46.10684,True,True,False,True,True,True
+UODD,uodd_03.jpg,Gamma Correction,gamma,False,3.14965,-0.99157,6.82451,0.3251,0.34733,7.0471,12.20985,55.4535,157.62035,35.61198,False,False,False,False,False,False
+UODD,uodd_03.jpg,Dehaze (UDCP),dehaze_udcp,False,3.14587,1.02064,7.02109,0.29194,0.40804,7.58775,23.26015,63.09354,124.43598,50.17662,True,False,False,True,True,False
+UODD,uodd_03.jpg,Fusion,fusion,False,3.44326,4.69447,7.44194,0.31138,0.33161,7.5456,26.61897,44.91578,138.13449,47.15842,True,False,False,True,True,True
+UODD,uodd_03.jpg,UODD Pipeline,uodd_pipeline,True,3.19403,2.75535,8.01247,0.20984,0.33156,7.83863,39.25606,29.59306,130.64802,58.78364,True,False,False,True,True,True
+UODD,uodd_03.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.35823,6.2938,7.38784,0.27945,0.35709,7.55355,24.38366,60.22863,115.84568,51.13542,True,False,False,True,True,True
+UODD,uodd_04.jpg,Original,original,False,3.22964,0.05299,6.81028,0.34041,0.35653,7.46802,9.546,50.342,132.76608,44.35441,,,,,,
+UODD,uodd_04.jpg,White Balance,white_balance,False,3.39615,4.33662,6.90859,0.34508,0.31141,7.51994,10.62895,43.56384,119.89967,46.83364,True,True,False,True,True,True
+UODD,uodd_04.jpg,Histogram Equalization,histogram_equalization,False,3.22278,0.27784,6.90881,0.32858,0.38505,7.29445,14.46228,51.48706,153.16598,71.59645,True,False,False,False,True,False
+UODD,uodd_04.jpg,CLAHE,clahe,False,3.29261,0.42301,7.22536,0.32082,0.36817,7.61642,19.46889,51.38146,132.97325,50.14563,True,False,False,True,True,True
+UODD,uodd_04.jpg,Gamma Correction,gamma,False,3.14662,-0.27464,6.71456,0.32768,0.32895,7.43676,9.23302,47.95932,150.20239,43.31833,False,False,False,False,False,False
+UODD,uodd_04.jpg,Dehaze (UDCP),dehaze_udcp,False,2.97733,2.12796,6.15571,0.30754,0.43542,7.48157,14.22029,64.18995,102.21018,53.1007,True,False,False,True,True,False
+UODD,uodd_04.jpg,Fusion,fusion,False,3.47807,4.92572,7.41327,0.32166,0.33981,7.63758,18.2648,47.3272,118.78935,51.24272,True,False,False,True,True,True
+UODD,uodd_04.jpg,UODD Pipeline,uodd_pipeline,True,3.29718,3.82506,8.16281,0.21784,0.34408,7.82347,28.56364,38.33711,123.24351,60.558,True,False,False,True,True,True
+UODD,uodd_04.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.38578,7.38744,6.70754,0.33472,0.36697,7.60194,15.13998,84.31044,133.26381,56.81305,True,False,False,True,True,True
+UODD,uodd_05.jpg,Original,original,False,3.20442,2.77819,6.69656,0.32125,0.30177,6.96552,7.57256,62.83237,117.87094,32.0639,,,,,,
+UODD,uodd_05.jpg,White Balance,white_balance,False,3.26176,4.0046,6.69776,0.32752,0.23442,6.84847,8.45658,36.63634,104.87348,29.22142,True,True,False,False,True,True
+UODD,uodd_05.jpg,Histogram Equalization,histogram_equalization,False,3.12627,2.53316,7.15904,0.26313,0.38483,6.88113,16.10481,58.42453,147.97668,70.21889,False,False,False,False,True,False
+UODD,uodd_05.jpg,CLAHE,clahe,False,3.30721,2.63531,7.27242,0.30357,0.36008,7.55691,16.21681,62.25319,129.36089,49.2414,False,False,False,True,True,True
+UODD,uodd_05.jpg,Gamma Correction,gamma,False,3.06553,2.15325,6.54384,0.29995,0.25892,6.86687,7.40402,57.6249,146.04613,29.77962,False,False,False,False,False,False
+UODD,uodd_05.jpg,Dehaze (UDCP),dehaze_udcp,False,3.35379,3.83665,7.25147,0.30885,0.34465,7.08133,10.39402,56.73964,82.98768,35.29196,True,False,False,True,True,True
+UODD,uodd_05.jpg,Fusion,fusion,False,3.37709,6.53481,7.729,0.25465,0.36221,7.60908,20.98071,58.85136,128.57938,49.81297,True,False,False,True,True,True
+UODD,uodd_05.jpg,UODD Pipeline,uodd_pipeline,True,3.26125,3.78136,8.15607,0.20869,0.33296,7.73994,24.62544,34.94073,120.4777,54.87133,True,False,False,True,True,True
+UODD,uodd_05.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.46828,4.23028,7.56783,0.31164,0.31374,7.58065,16.11312,44.04897,133.35291,48.52374,True,False,False,True,True,True
+UODD,uodd_06.jpg,Original,original,False,2.6017,1.42271,4.93788,0.30862,0.36081,6.59134,2.4141,34.77282,54.42715,27.47353,,,,,,
+UODD,uodd_06.jpg,White Balance,white_balance,False,2.50796,1.04638,4.57821,0.31508,0.21204,6.38115,2.49225,13.52883,41.12893,23.85103,False,True,False,False,True,False
+UODD,uodd_06.jpg,Histogram Equalization,histogram_equalization,False,2.71903,1.37596,5.77568,0.27261,0.36043,6.35981,6.05016,30.34843,139.52526,71.40022,False,False,True,False,True,True
+UODD,uodd_06.jpg,CLAHE,clahe,False,2.94111,1.47151,5.86379,0.32669,0.38845,7.17864,5.72225,34.38103,77.49197,42.49546,True,True,True,True,True,True
+UODD,uodd_06.jpg,Gamma Correction,gamma,False,2.57394,0.51245,5.86312,0.23162,0.26479,6.98783,3.28455,30.53819,133.56104,32.77119,False,False,True,True,True,False
+UODD,uodd_06.jpg,Dehaze (UDCP),dehaze_udcp,False,2.46592,1.08368,4.3186,0.32447,0.36805,6.2012,2.53329,29.19686,38.57174,24.25172,False,True,False,False,True,False
+UODD,uodd_06.jpg,Fusion,fusion,False,2.93638,2.75902,5.91597,0.31091,0.3745,7.62183,9.20898,34.48915,94.00847,57.47796,True,True,True,True,True,True
+UODD,uodd_06.jpg,UODD Pipeline,uodd_pipeline,True,2.92826,0.90789,6.26811,0.29415,0.26554,7.07913,7.17359,12.90059,62.42892,41.12609,False,False,True,True,True,True
+UODD,uodd_06.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.10481,1.56047,6.50281,0.319,0.26725,7.37835,5.62682,16.51516,99.21831,42.52077,True,True,True,True,True,True
+UODD,uodd_07.jpg,Original,original,False,1.88443,0.08216,5.24282,0.09339,0.27066,5.5765,0.68679,53.11074,130.85179,12.57059,,,,,,
+UODD,uodd_07.jpg,White Balance,white_balance,False,2.09976,2.99596,5.41921,0.11607,0.12179,4.82373,0.88445,24.74572,89.47406,7.68024,True,True,False,False,True,True
+UODD,uodd_07.jpg,Histogram Equalization,histogram_equalization,False,2.21435,-0.03039,4.88769,0.21589,0.41054,5.80329,4.36177,53.53327,161.85978,67.56656,False,True,False,True,True,True
+UODD,uodd_07.jpg,CLAHE,clahe,False,2.30495,0.00665,5.56341,0.18513,0.29494,6.0621,2.20778,51.38152,138.85581,17.49666,False,True,False,True,True,True
+UODD,uodd_07.jpg,Gamma Correction,gamma,False,2.00415,-0.0062,5.84075,0.07819,0.2292,5.35892,0.72829,52.40346,159.22858,10.87931,False,False,False,False,True,True
+UODD,uodd_07.jpg,Dehaze (UDCP),dehaze_udcp,False,2.38361,2.76382,5.32514,0.20506,0.34585,5.92082,1.49342,52.25525,75.85058,17.88856,True,True,False,True,True,True
+UODD,uodd_07.jpg,Fusion,fusion,False,3.10251,13.49919,6.28467,0.24221,0.39272,7.01592,6.27054,111.60079,180.154,34.70484,True,True,False,True,True,True
+UODD,uodd_07.jpg,UODD Pipeline,uodd_pipeline,True,1.97394,2.99226,4.51444,0.15564,0.14173,5.33653,1.4051,24.55074,98.25438,11.02314,True,True,False,False,True,True
+UODD,uodd_07.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.58217,2.94149,6.02444,0.20144,0.13624,5.57377,3.44036,24.52536,140.34619,12.96749,True,True,False,False,True,True
+UODD,uodd_08.jpg,Original,original,False,2.82304,0.66568,5.55032,0.32592,0.3221,6.24172,2.75291,19.66259,50.02324,21.80088,,,,,,
+UODD,uodd_08.jpg,White Balance,white_balance,False,2.78811,0.9328,5.36515,0.32934,0.20244,6.09914,2.62517,9.11859,40.81968,19.65804,True,True,False,False,False,False
+UODD,uodd_08.jpg,Histogram Equalization,histogram_equalization,False,2.9406,0.64404,6.44411,0.28515,0.34478,6.0258,10.31882,17.28632,136.97609,72.31092,False,False,True,False,True,True
+UODD,uodd_08.jpg,CLAHE,clahe,False,3.1151,0.71116,6.52859,0.32645,0.32509,7.02282,6.82317,20.40804,74.37603,35.74784,True,True,True,True,True,True
+UODD,uodd_08.jpg,Gamma Correction,gamma,False,2.60878,0.49846,5.90128,0.23832,0.21161,6.55787,3.40508,19.23463,132.77908,23.85147,False,False,True,True,True,False
+UODD,uodd_08.jpg,Dehaze (UDCP),dehaze_udcp,False,2.74975,0.73213,5.25425,0.32935,0.32465,5.96898,2.69088,17.23084,33.93993,19.48818,True,True,False,False,False,False
+UODD,uodd_08.jpg,Fusion,fusion,False,3.05056,2.41747,6.53779,0.29418,0.36919,7.42284,10.1064,24.37772,87.18835,50.03399,True,False,True,True,True,True
+UODD,uodd_08.jpg,UODD Pipeline,uodd_pipeline,True,3.06862,0.90001,6.8375,0.28645,0.23527,6.97935,8.19482,8.86966,62.86592,35.7568,True,False,True,True,True,True
+UODD,uodd_08.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.15558,0.55815,6.66768,0.32749,0.29466,7.17797,6.15287,20.55873,106.34967,36.97978,False,True,True,True,True,True
+UODD,uodd_09.jpg,Original,original,False,2.18312,-0.87653,5.42556,0.1694,0.22652,5.17176,2.25593,41.92496,144.38943,9.83502,,,,,,
+UODD,uodd_09.jpg,White Balance,white_balance,False,2.28344,1.59932,5.34627,0.18448,0.12035,5.03092,2.39793,18.43537,108.31947,9.0384,True,True,False,False,True,True
+UODD,uodd_09.jpg,Histogram Equalization,histogram_equalization,False,3.08184,-0.09681,7.22043,0.26638,0.40626,5.51501,17.46276,46.34321,160.57398,70.22872,True,True,False,True,True,True
+UODD,uodd_09.jpg,CLAHE,clahe,False,2.69562,-0.91977,6.00891,0.26491,0.30235,6.45881,5.95473,41.44452,150.88125,22.6356,False,True,False,True,True,True
+UODD,uodd_09.jpg,Gamma Correction,gamma,False,2.16293,-0.88827,5.515,0.15646,0.2094,5.09945,2.20613,41.10259,156.67157,9.46631,False,False,False,False,False,False
+UODD,uodd_09.jpg,Dehaze (UDCP),dehaze_udcp,False,2.82081,1.74215,5.87066,0.29035,0.35047,6.50999,5.33707,58.11301,116.15206,23.20947,True,True,False,True,True,True
+UODD,uodd_09.jpg,Fusion,fusion,False,2.96313,5.04771,6.16597,0.27969,0.32603,6.82138,11.33452,52.97996,140.80615,30.23596,True,True,False,True,True,True
+UODD,uodd_09.jpg,UODD Pipeline,uodd_pipeline,True,2.55882,1.46797,5.55475,0.24532,0.22117,6.30862,6.34912,17.75512,117.24372,21.98761,True,True,False,True,True,True
+UODD,uodd_09.jpg,Adaptive Color Correction (Mehak),adaptive,False,3.1087,3.81992,6.64063,0.29088,0.25043,6.85434,7.39417,42.64612,145.22285,29.80384,True,True,False,True,True,True
+UODD,uodd_10.jpg,Original,original,False,1.52158,0.19424,3.79412,0.11068,0.41971,6.15603,1.00513,72.87328,159.52414,21.20796,,,,,,
+UODD,uodd_10.jpg,White Balance,white_balance,False,1.60692,2.14941,3.70467,0.12651,0.19736,5.42614,0.99221,25.34802,99.48708,13.55995,True,True,False,False,False,True
+UODD,uodd_10.jpg,Histogram Equalization,histogram_equalization,False,2.10447,-0.08284,4.40816,0.22518,0.48653,7.24774,4.30774,64.78191,163.74283,66.29416,False,True,False,True,True,True
+UODD,uodd_10.jpg,CLAHE,clahe,False,2.25472,0.35432,5.21694,0.19695,0.43922,6.46116,2.69768,75.38921,161.22488,25.03334,True,True,False,True,True,True
+UODD,uodd_10.jpg,Gamma Correction,gamma,False,1.54457,0.07313,3.93972,0.10603,0.404,6.10137,1.0251,70.58242,166.3688,20.37203,False,False,False,False,True,True
+UODD,uodd_10.jpg,Dehaze (UDCP),dehaze_udcp,False,2.20171,4.06398,4.08068,0.24672,0.46694,5.97109,1.74093,69.34459,70.84556,28.66084,True,True,False,False,True,True
+UODD,uodd_10.jpg,Fusion,fusion,False,2.46657,5.6897,5.40922,0.19824,0.40223,6.81101,3.35739,63.81899,151.90671,34.2438,True,True,False,True,True,True
+UODD,uodd_10.jpg,UODD Pipeline,uodd_pipeline,True,2.07516,2.16077,4.69322,0.17574,0.22107,5.97044,1.93084,25.79384,110.4281,18.05672,True,True,False,False,True,True
+UODD,uodd_10.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.48686,2.06172,5.81127,0.19932,0.20618,5.93853,3.57801,24.09939,140.78958,18.75955,True,True,False,False,True,True
+RUOD,ruod_01.jpg,Original,original,False,2.57772,-0.08069,5.79708,0.24281,0.39561,7.31154,4.15526,54.33839,171.80422,40.7658,,,,,,
+RUOD,ruod_01.jpg,White Balance,white_balance,False,2.67318,2.99823,5.68389,0.25457,0.28501,7.1508,3.844,35.11756,129.82469,36.28002,True,True,True,False,False,True
+RUOD,ruod_01.jpg,Histogram Equalization,histogram_equalization,False,2.85035,0.45777,5.97714,0.29994,0.46384,7.83649,7.35662,55.64365,159.16302,69.69526,True,True,True,True,True,True
+RUOD,ruod_01.jpg,CLAHE,clahe,False,2.91574,0.18438,6.02177,0.3167,0.45154,7.69471,7.71637,56.50202,147.62082,54.20671,True,True,True,True,True,True
+RUOD,ruod_01.jpg,Gamma Correction,gamma,False,2.62309,0.05848,5.77875,0.25592,0.41945,7.36352,4.37224,57.02216,163.63123,42.02204,True,True,True,True,True,True
+RUOD,ruod_01.jpg,Dehaze (UDCP),dehaze_udcp,False,2.74433,0.58649,5.86111,0.27886,0.45201,7.33976,4.86987,68.63455,151.94176,40.85013,True,True,True,True,True,True
+RUOD,ruod_01.jpg,Fusion,fusion,False,3.0078,3.55674,6.23878,0.29793,0.33795,7.3834,6.22808,40.86644,124.8714,42.86711,True,True,True,True,True,True
+RUOD,ruod_01.jpg,UODD Pipeline,uodd_pipeline,False,3.11891,2.84988,6.52532,0.31091,0.33872,7.68902,8.16715,33.31005,129.23352,53.70686,True,True,True,True,True,True
+RUOD,ruod_01.jpg,Adaptive Color Correction (Mehak),adaptive,True,3.07369,2.97033,6.27992,0.31759,0.33685,7.66578,7.32791,34.14227,130.66165,52.45347,True,True,True,True,True,True
+RUOD,ruod_02.jpg,Original,original,False,2.33336,0.05687,5.45409,0.20171,0.41164,6.66974,3.02785,57.50927,153.77532,27.7305,,,,,,
+RUOD,ruod_02.jpg,White Balance,white_balance,False,2.3995,2.18621,5.31822,0.21463,0.23043,6.39266,2.85812,22.59409,104.24756,22.86764,True,True,False,False,False,True
+RUOD,ruod_02.jpg,Histogram Equalization,histogram_equalization,False,2.81838,0.10639,6.109,0.28288,0.46303,7.74706,7.39896,55.61167,161.51041,68.94474,True,True,False,True,True,True
+RUOD,ruod_02.jpg,CLAHE,clahe,False,2.91813,-0.01551,6.3235,0.29403,0.431,7.31942,6.67336,58.18335,146.39281,40.91136,False,True,False,True,True,True
+RUOD,ruod_02.jpg,Gamma Correction,gamma,False,2.31473,-0.04041,5.52316,0.19156,0.39161,6.6231,2.95458,55.23248,161.92251,27.01643,False,False,False,False,False,False
+RUOD,ruod_02.jpg,Dehaze (UDCP),dehaze_udcp,False,2.62803,0.96414,5.48192,0.27467,0.47453,6.72564,3.85983,64.01025,110.61995,29.88379,True,True,False,True,True,True
+RUOD,ruod_02.jpg,Fusion,fusion,False,2.86883,3.6727,6.09511,0.27001,0.33871,7.121,6.23369,37.12167,126.60532,37.98916,True,True,False,True,True,True
+RUOD,ruod_02.jpg,UODD Pipeline,uodd_pipeline,False,2.91439,2.16861,6.32225,0.27586,0.27402,7.16911,6.27794,22.18467,112.14415,36.3949,True,True,False,True,True,True
+RUOD,ruod_02.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.98495,2.20883,6.38953,0.28972,0.27318,7.15962,6.2557,22.74546,113.3062,35.95404,True,True,False,True,True,True
+RUOD,ruod_03.jpg,Original,original,False,2.64734,1.47521,5.9725,0.23552,0.40742,6.55841,3.67788,69.06707,151.09433,26.83365,,,,,,
+RUOD,ruod_03.jpg,White Balance,white_balance,False,2.69502,2.64784,5.83001,0.25138,0.20543,6.10507,3.57711,26.77074,100.19674,19.46805,True,True,False,False,False,True
+RUOD,ruod_03.jpg,Histogram Equalization,histogram_equalization,False,3.01216,1.14599,6.50274,0.29636,0.46967,7.69735,10.07119,63.86291,162.30909,67.94328,False,True,False,True,True,True
+RUOD,ruod_03.jpg,CLAHE,clahe,False,3.08583,1.50706,6.61928,0.30449,0.44723,7.35961,8.20282,69.81219,153.63653,41.93385,True,True,False,True,True,True
+RUOD,ruod_03.jpg,Gamma Correction,gamma,False,2.59917,1.19908,6.0179,0.22048,0.37589,6.46905,3.61504,65.17977,163.16767,25.58992,False,False,False,False,False,False
+RUOD,ruod_03.jpg,Dehaze (UDCP),dehaze_udcp,False,2.85957,2.22195,6.15832,0.27364,0.4573,6.59216,4.08914,73.68346,125.18943,25.75719,True,True,False,True,True,True
+RUOD,ruod_03.jpg,Fusion,fusion,False,3.20297,5.64035,6.82203,0.28791,0.36016,7.22145,10.24366,52.63335,146.79956,41.68244,True,True,False,True,True,True
+RUOD,ruod_03.jpg,UODD Pipeline,uodd_pipeline,False,3.17092,2.66231,6.96058,0.29099,0.26375,7.08495,8.53243,26.05329,117.90137,33.95358,True,True,False,True,True,True
+RUOD,ruod_03.jpg,Adaptive Color Correction (Mehak),adaptive,True,3.06818,2.66032,6.62955,0.28961,0.25977,7.04609,7.10337,25.97602,118.351,33.13652,True,True,False,True,True,True
+RUOD,ruod_04.jpg,Original,original,False,1.975,-1.19586,4.66574,0.17647,0.43027,7.1065,4.20184,98.91603,222.13842,44.53671,,,,,,
+RUOD,ruod_04.jpg,White Balance,white_balance,False,2.40276,6.76725,5.07021,0.1999,0.36664,7.44033,5.77449,75.0714,145.14815,54.37835,True,True,True,True,True,True
+RUOD,ruod_04.jpg,Histogram Equalization,histogram_equalization,False,2.29071,1.97124,4.89528,0.22083,0.45077,7.3457,6.7727,98.46632,213.99989,66.96633,True,True,True,True,True,True
+RUOD,ruod_04.jpg,CLAHE,clahe,False,2.78725,0.11428,6.23639,0.26359,0.43458,7.20958,8.24644,101.65513,219.70152,41.82284,True,True,True,True,True,True
+RUOD,ruod_04.jpg,Gamma Correction,gamma,False,1.995,-1.31006,4.77761,0.17372,0.41607,7.10615,4.29587,95.64966,224.66659,45.17502,False,False,False,False,True,True
+RUOD,ruod_04.jpg,Dehaze (UDCP),dehaze_udcp,False,2.29521,1.29614,4.43345,0.26556,0.55747,6.92756,5.78462,115.48032,214.27294,35.73852,True,True,True,False,True,True
+RUOD,ruod_04.jpg,Fusion,fusion,False,2.81095,7.23398,6.04661,0.22974,0.38517,7.56942,9.11345,78.99612,152.05379,58.55503,True,True,True,True,True,True
+RUOD,ruod_04.jpg,UODD Pipeline,uodd_pipeline,False,2.64049,6.3356,5.88348,0.20262,0.38493,7.56964,10.07111,70.49701,143.17122,53.69427,True,True,True,True,True,True
+RUOD,ruod_04.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.55299,2.81061,5.09773,0.27085,0.45474,7.25396,7.87944,82.63693,118.17818,48.44529,True,True,True,True,True,True
+RUOD,ruod_05.jpg,Original,original,False,1.44137,2.32435,3.83338,0.0682,0.18057,6.00433,0.69639,32.83127,152.54507,20.47428,,,,,,
+RUOD,ruod_05.jpg,White Balance,white_balance,False,1.44915,2.82639,3.79006,0.06999,0.15257,5.94271,0.69294,25.89124,144.70873,19.53473,True,True,False,False,False,True
+RUOD,ruod_05.jpg,Histogram Equalization,histogram_equalization,False,1.7281,2.21082,3.75121,0.15608,0.37071,5.94493,2.62219,31.3638,141.65456,74.41111,False,True,False,False,True,True
+RUOD,ruod_05.jpg,CLAHE,clahe,False,1.7872,2.31926,4.29465,0.12687,0.24848,6.63427,1.77446,32.9555,152.2723,28.27928,False,True,False,True,True,True
+RUOD,ruod_05.jpg,Gamma Correction,gamma,False,1.44833,2.41717,3.7477,0.07649,0.19797,6.07572,0.74597,34.60748,140.56877,21.27993,True,True,False,True,True,True
+RUOD,ruod_05.jpg,Dehaze (UDCP),dehaze_udcp,False,1.79891,4.95511,3.86001,0.14525,0.35246,6.95726,1.64201,75.22745,131.16983,35.05983,True,True,False,True,True,True
+RUOD,ruod_05.jpg,Fusion,fusion,False,1.74757,6.23512,3.73202,0.13137,0.33253,7.02553,2.18484,56.77635,159.09497,43.47321,True,True,False,True,True,True
+RUOD,ruod_05.jpg,UODD Pipeline,uodd_pipeline,False,1.50275,2.81028,3.35964,0.12066,0.22144,6.56772,1.43416,26.04518,145.65003,27.10111,True,True,False,True,True,True
+RUOD,ruod_05.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.75587,5.49768,5.84659,0.24455,0.33801,7.31375,6.24486,53.57936,131.31993,39.3949,True,True,False,True,True,True
+RUOD,ruod_06.jpg,Original,original,False,1.11097,2.86835,1.72414,0.14571,0.46591,7.62896,1.63362,66.30158,137.45606,69.48367,,,,,,
+RUOD,ruod_06.jpg,White Balance,white_balance,False,1.18643,2.97367,1.8765,0.1534,0.39799,7.47124,1.90808,35.12573,109.39194,74.45248,True,True,False,False,True,True
+RUOD,ruod_06.jpg,Histogram Equalization,histogram_equalization,False,1.3139,2.65153,2.69102,0.12432,0.42302,7.34659,1.77882,61.99485,171.22766,71.29018,False,False,False,False,True,True
+RUOD,ruod_06.jpg,CLAHE,clahe,False,1.88954,3.30813,3.55667,0.20864,0.45214,7.63399,2.98776,69.04248,141.17827,62.66205,True,True,False,True,True,True
+RUOD,ruod_06.jpg,Gamma Correction,gamma,False,1.30048,1.34112,2.69497,0.13057,0.41304,7.73404,1.72675,52.65021,162.26058,65.63158,False,False,False,True,True,True
+RUOD,ruod_06.jpg,Dehaze (UDCP),dehaze_udcp,False,1.10579,5.22849,0.63518,0.21559,0.56289,6.45654,1.63924,114.58911,112.63593,57.32366,True,True,False,False,True,False
+RUOD,ruod_06.jpg,Fusion,fusion,False,1.4797,3.02988,2.61037,0.17437,0.40222,7.48302,2.9598,35.49277,108.46441,74.87578,True,True,False,False,True,True
+RUOD,ruod_06.jpg,UODD Pipeline,uodd_pipeline,False,1.55804,2.89507,2.81201,0.18069,0.38721,7.5422,3.42113,34.42941,112.4718,69.66061,True,True,False,False,True,True
+RUOD,ruod_06.jpg,Adaptive Color Correction (Mehak),adaptive,True,1.49531,5.07483,2.2479,0.19254,0.48861,6.86839,2.10483,105.40988,111.3221,53.29701,True,True,False,False,True,True
+RUOD,ruod_07.jpg,Original,original,False,1.41473,0.89757,1.92618,0.22952,0.31285,6.75073,2.00128,14.71914,46.66621,38.43474,,,,,,
+RUOD,ruod_07.jpg,White Balance,white_balance,False,1.41136,1.06538,1.87287,0.23166,0.30729,6.73671,2.01824,12.91916,46.20081,38.46154,True,True,False,False,True,False
+RUOD,ruod_07.jpg,Histogram Equalization,histogram_equalization,False,1.91466,0.8933,4.07518,0.19189,0.30883,6.51099,3.17574,14.1125,131.15387,74.38964,False,False,True,False,True,True
+RUOD,ruod_07.jpg,CLAHE,clahe,False,1.85645,0.94351,3.16795,0.25015,0.31677,7.24267,3.55427,15.42105,69.43611,52.12714,True,True,True,True,True,True
+RUOD,ruod_07.jpg,Gamma Correction,gamma,False,1.88686,1.19862,4.34256,0.15962,0.29403,7.22243,2.06432,16.2499,122.16988,43.57903,True,False,True,True,True,True
+RUOD,ruod_07.jpg,Dehaze (UDCP),dehaze_udcp,False,1.09496,0.99723,0.54879,0.25306,0.40507,5.9513,2.21994,17.49423,30.60698,36.63912,True,True,False,False,True,False
+RUOD,ruod_07.jpg,Fusion,fusion,False,1.93463,1.43468,3.25177,0.26122,0.36709,7.13101,3.97895,17.11786,62.54587,52.91217,True,True,True,True,True,True
+RUOD,ruod_07.jpg,UODD Pipeline,uodd_pipeline,False,1.90171,1.12914,3.17269,0.26095,0.31994,7.2665,4.13836,13.34462,68.02031,53.2983,True,True,True,True,True,True
+RUOD,ruod_07.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.73938,1.2323,5.85584,0.27282,0.33165,7.64772,7.75936,17.13377,97.01545,56.0472,True,True,True,True,True,True
+RUOD,ruod_08.jpg,Original,original,False,0.93531,-1.03823,2.32274,0.07795,0.27022,6.44882,1.01492,58.37868,178.73674,28.06778,,,,,,
+RUOD,ruod_08.jpg,White Balance,white_balance,False,1.35343,9.03245,2.67872,0.08606,0.26292,6.92617,1.07016,73.96852,147.31236,37.5773,True,True,True,True,True,True
+RUOD,ruod_08.jpg,Histogram Equalization,histogram_equalization,False,1.1765,0.00843,2.68706,0.10706,0.37253,6.70639,1.36527,59.63102,188.49566,66.90211,True,True,False,True,True,True
+RUOD,ruod_08.jpg,CLAHE,clahe,False,1.58342,-1.61928,3.65297,0.15393,0.29978,6.0904,2.39699,56.6405,170.40526,24.28062,False,True,True,False,True,True
+RUOD,ruod_08.jpg,Gamma Correction,gamma,False,1.05087,-0.33505,2.6907,0.07433,0.24953,6.5035,0.97813,62.5519,187.90082,27.40582,True,False,False,True,False,True
+RUOD,ruod_08.jpg,Dehaze (UDCP),dehaze_udcp,False,0.88091,-0.80922,0.95442,0.17394,0.48913,5.33128,1.83702,56.51292,114.23659,26.36425,True,True,True,False,True,False
+RUOD,ruod_08.jpg,Fusion,fusion,False,1.43815,9.30214,2.6067,0.11358,0.28121,7.00316,1.71009,76.56902,142.61702,39.09682,True,True,True,True,True,True
+RUOD,ruod_08.jpg,UODD Pipeline,uodd_pipeline,False,1.49734,8.64687,2.66392,0.13057,0.29192,6.62763,2.11205,70.62433,137.17299,31.71057,True,True,True,True,True,True
+RUOD,ruod_08.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.45705,8.50588,4.97719,0.20905,0.31301,6.7097,4.8687,71.16746,137.36896,33.47564,True,True,True,True,True,True
+RUOD,ruod_09.jpg,Original,original,False,0.57285,2.37928,-0.14005,0.15303,0.39656,5.99151,1.40871,47.16934,60.90197,24.32636,,,,,,
+RUOD,ruod_09.jpg,White Balance,white_balance,False,0.96615,4.17704,0.598,0.18789,0.36085,5.71904,1.79469,38.03518,56.19027,22.85582,True,True,False,False,True,True
+RUOD,ruod_09.jpg,Histogram Equalization,histogram_equalization,False,1.82888,2.25905,3.71774,0.18665,0.3554,7.13557,3.41792,42.41969,147.2132,71.04076,False,True,True,True,True,True
+RUOD,ruod_09.jpg,CLAHE,clahe,False,1.65033,2.15061,2.67577,0.22362,0.38202,6.70243,2.39787,43.55658,76.86283,33.25909,False,True,True,True,True,True
+RUOD,ruod_09.jpg,Gamma Correction,gamma,False,1.36441,3.12045,2.88278,0.11891,0.3104,6.20745,1.75332,64.38118,143.36479,23.2414,True,False,True,True,True,True
+RUOD,ruod_09.jpg,Dehaze (UDCP),dehaze_udcp,False,0.67517,1.89134,-1.13715,0.26785,0.46626,4.97534,1.46309,35.66318,30.33391,21.62225,False,True,False,False,True,True
+RUOD,ruod_09.jpg,Fusion,fusion,False,1.69108,6.14899,2.54038,0.21467,0.40854,6.29556,3.48587,55.05842,82.22743,31.42744,True,True,True,True,True,True
+RUOD,ruod_09.jpg,UODD Pipeline,uodd_pipeline,False,1.72788,4.23398,2.73575,0.22393,0.36029,6.3699,3.26805,37.56053,69.30737,31.22758,True,True,True,True,True,True
+RUOD,ruod_09.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.17035,5.63336,4.11566,0.22268,0.32082,6.63409,3.46423,50.15762,106.08652,30.66595,True,True,True,True,True,True
+RUOD,ruod_10.jpg,Original,original,False,1.95545,5.43752,3.56013,0.21,0.51487,7.27294,2.74722,96.91458,165.06632,49.18928,,,,,,
+RUOD,ruod_10.jpg,White Balance,white_balance,False,2.09031,2.77262,4.27158,0.20998,0.39775,7.63451,4.08079,33.39027,107.06576,63.1127,False,False,False,True,True,True
+RUOD,ruod_10.jpg,Histogram Equalization,histogram_equalization,False,2.11516,3.4582,4.40312,0.20065,0.46136,7.15014,4.30291,70.10904,184.84586,68.71116,False,False,False,False,True,True
+RUOD,ruod_10.jpg,CLAHE,clahe,False,2.55051,4.90249,5.41763,0.22724,0.49941,7.30079,5.50849,90.86609,174.04667,49.66697,False,True,False,True,True,True
+RUOD,ruod_10.jpg,Gamma Correction,gamma,False,2.02323,1.74607,4.28217,0.19844,0.41304,7.43061,3.5009,64.42978,190.37785,50.97093,False,False,False,True,True,True
+RUOD,ruod_10.jpg,Dehaze (UDCP),dehaze_udcp,False,1.8321,7.90866,2.71521,0.22579,0.59191,6.78796,2.8243,118.28154,157.48032,34.73639,True,True,False,False,True,False
+RUOD,ruod_10.jpg,Fusion,fusion,False,2.47964,3.28704,5.78251,0.19002,0.41781,7.73553,7.25564,37.94852,115.41425,69.6117,False,False,False,True,True,True
+RUOD,ruod_10.jpg,UODD Pipeline,uodd_pipeline,False,2.30544,2.71583,5.61395,0.15972,0.38564,7.62829,9.37088,32.79924,115.7899,61.17869,False,False,False,True,True,True
+RUOD,ruod_10.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.35003,3.86005,4.93892,0.21892,0.40087,7.67342,6.22045,45.04147,129.46437,57.84131,False,True,False,True,True,True
+UDD,udd_01.jpg,Original,original,False,2.0697,-0.27539,4.79321,0.18517,0.36099,6.2743,1.75151,65.66905,144.25654,19.97349,,,,,,
+UDD,udd_01.jpg,White Balance,white_balance,False,2.30553,2.27951,4.74903,0.23463,0.16708,5.82709,2.21726,24.82302,82.18982,14.44129,True,True,False,False,True,True
+UDD,udd_01.jpg,Histogram Equalization,histogram_equalization,False,2.51466,0.13613,5.18714,0.27384,0.45229,7.58763,5.60724,66.0416,168.6723,65.99582,True,True,False,True,True,True
+UDD,udd_01.jpg,CLAHE,clahe,False,2.52607,-0.11137,5.3026,0.26945,0.41472,7.15459,4.02335,64.39267,150.10632,35.98187,True,True,False,True,True,True
+UDD,udd_01.jpg,Gamma Correction,gamma,False,2.08286,-0.72368,5.1325,0.16436,0.31535,6.12548,1.81515,62.41974,167.78874,18.26694,False,False,False,False,True,True
+UDD,udd_01.jpg,Dehaze (UDCP),dehaze_udcp,False,2.43101,0.89626,5.06145,0.25483,0.41319,6.34242,2.37142,57.73759,104.44963,20.33548,True,True,False,True,True,True
+UDD,udd_01.jpg,Fusion,fusion,True,3.11822,6.12266,6.39253,0.29588,0.33119,7.23617,7.94813,64.21623,148.9308,38.02398,True,True,False,True,True,True
+UDD,udd_01.jpg,UODD Pipeline,uodd_pipeline,False,2.78981,2.23608,5.96663,0.26985,0.23387,6.86232,4.76891,24.39221,101.39386,28.8047,True,True,False,True,True,True
+UDD,udd_01.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.78311,2.32104,6.00406,0.26422,0.21099,6.82237,4.9375,25.48378,133.89627,28.44068,True,True,False,True,True,True
+UDD,udd_02.jpg,Original,original,False,2.1304,-1.00361,4.99801,0.19097,0.4012,6.1336,2.13257,71.84647,159.29858,21.63578,,,,,,
+UDD,udd_02.jpg,White Balance,white_balance,False,2.38947,1.91488,4.95311,0.24412,0.20024,5.82981,2.70793,28.41444,87.88351,16.13932,True,True,False,False,True,True
+UDD,udd_02.jpg,Histogram Equalization,histogram_equalization,False,2.71264,0.32914,5.70881,0.28461,0.46696,7.591,7.13988,74.24481,173.48741,64.74701,True,True,False,True,True,True
+UDD,udd_02.jpg,CLAHE,clahe,False,2.59771,-0.7341,5.52269,0.27622,0.43734,7.10751,4.70206,72.31131,159.92964,35.27285,True,True,False,True,True,True
+UDD,udd_02.jpg,Gamma Correction,gamma,False,2.14722,-1.34114,5.23575,0.17871,0.37153,6.03731,2.17582,69.30103,173.88205,20.71927,False,False,False,False,True,True
+UDD,udd_02.jpg,Dehaze (UDCP),dehaze_udcp,False,2.34822,0.1805,4.89156,0.25135,0.44569,6.32227,2.74858,68.44651,124.13334,21.82395,True,True,False,True,True,True
+UDD,udd_02.jpg,Fusion,fusion,True,3.01856,4.32619,6.3286,0.28745,0.33509,6.98582,7.93509,60.7246,148.53446,35.01036,True,True,False,True,True,True
+UDD,udd_02.jpg,UODD Pipeline,uodd_pipeline,False,2.83531,1.82711,6.18421,0.26783,0.25954,6.88602,5.78483,27.96733,105.2617,30.33021,True,True,False,True,True,True
+UDD,udd_02.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.84653,1.90163,6.18037,0.2707,0.23875,6.79183,5.71835,29.02181,137.35152,29.61296,True,True,False,True,True,True
+UDD,udd_03.jpg,Original,original,False,2.43672,9.2429,4.79695,0.21244,0.47077,6.92427,2.78579,104.35418,133.489,55.22209,,,,,,
+UDD,udd_03.jpg,White Balance,white_balance,False,2.46704,11.50744,4.62807,0.21701,0.39529,6.68998,2.48136,89.50742,127.58362,44.05154,True,True,False,False,False,True
+UDD,udd_03.jpg,Histogram Equalization,histogram_equalization,False,2.60469,8.83284,5.19646,0.22966,0.50336,7.74633,5.42919,98.91765,149.91691,69.63395,False,True,False,True,True,True
+UDD,udd_03.jpg,CLAHE,clahe,False,2.87716,9.1312,5.79997,0.25366,0.4848,7.46056,6.06329,105.23336,145.50343,59.47346,False,True,False,True,True,True
+UDD,udd_03.jpg,Gamma Correction,gamma,False,2.40603,8.95722,4.91275,0.19654,0.43316,6.87389,2.80963,100.84053,148.41629,50.86509,False,False,False,False,True,False
+UDD,udd_03.jpg,Dehaze (UDCP),dehaze_udcp,False,2.66512,11.05866,4.87817,0.25529,0.53135,6.96386,3.75826,113.21332,107.21903,71.228,True,True,False,True,True,True
+UDD,udd_03.jpg,Fusion,fusion,True,2.75088,15.35775,5.0466,0.23146,0.48851,7.07783,4.17887,119.29817,137.41762,58.92455,True,True,False,True,True,True
+UDD,udd_03.jpg,UODD Pipeline,uodd_pipeline,False,2.75566,11.50525,5.34688,0.23838,0.41825,7.38065,5.73195,89.46176,147.30436,50.82549,True,True,False,True,True,True
+UDD,udd_03.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.90435,11.49542,5.65331,0.25473,0.41629,7.39291,5.68029,89.49135,148.19732,50.39551,True,True,False,True,True,True
+UDD,udd_04.jpg,Original,original,False,1.87405,9.95448,3.27105,0.17548,0.48127,6.76931,1.11248,100.87588,101.35679,66.7389,,,,,,
+UDD,udd_04.jpg,White Balance,white_balance,False,1.82083,10.6494,2.94613,0.18195,0.43863,6.53277,1.01334,85.33898,105.3458,52.66747,True,True,False,False,False,False
+UDD,udd_04.jpg,Histogram Equalization,histogram_equalization,False,2.41783,9.90232,5.1559,0.17231,0.47662,7.64889,2.38756,98.56679,142.73975,71.07605,False,False,False,True,True,True
+UDD,udd_04.jpg,CLAHE,clahe,False,2.58321,10.00919,5.01852,0.22907,0.46548,7.15198,2.63845,102.97812,111.91281,62.23473,True,True,False,True,True,True
+UDD,udd_04.jpg,Gamma Correction,gamma,False,2.04698,9.04275,4.36575,0.14062,0.41226,6.83535,1.27661,92.30789,131.77898,59.87658,False,False,False,True,True,True
+UDD,udd_04.jpg,Dehaze (UDCP),dehaze_udcp,False,2.03415,11.698,2.74956,0.24958,0.55622,6.52983,1.63763,116.25546,85.64454,81.18366,True,True,False,False,True,True
+UDD,udd_04.jpg,Fusion,fusion,True,2.19466,13.65585,3.56532,0.21165,0.51862,6.872,1.71829,109.3665,120.11811,67.6505,True,True,False,True,True,True
+UDD,udd_04.jpg,UODD Pipeline,uodd_pipeline,False,2.16831,10.67091,3.82619,0.20628,0.43623,7.03339,2.04257,85.50144,117.78274,52.71485,True,True,False,True,True,True
+UDD,udd_04.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.11668,10.65266,3.56336,0.21369,0.44019,6.56417,1.62772,85.38958,104.85362,52.70376,True,True,False,False,True,True
+UDD,udd_05.jpg,Original,original,False,2.45464,7.64171,4.99426,0.21378,0.45894,7.23022,2.74433,98.49542,145.67115,46.70676,,,,,,
+UDD,udd_05.jpg,White Balance,white_balance,False,2.52182,10.68158,4.87952,0.21807,0.38164,6.96532,2.43955,86.55377,137.91734,37.75937,True,True,False,False,False,True
+UDD,udd_05.jpg,Histogram Equalization,histogram_equalization,False,2.61404,7.53378,5.02763,0.25646,0.49843,7.72191,5.44864,92.98816,152.06116,69.53458,False,True,False,True,True,True
+UDD,udd_05.jpg,CLAHE,clahe,False,2.86635,7.74965,5.74562,0.26603,0.47463,7.57902,5.89884,99.97768,152.01267,55.46789,True,True,False,True,True,True
+UDD,udd_05.jpg,Gamma Correction,gamma,False,2.44094,7.63226,5.06659,0.20405,0.44085,7.19374,2.71941,97.19126,153.29744,45.14129,False,False,False,False,False,False
+UDD,udd_05.jpg,Dehaze (UDCP),dehaze_udcp,False,2.69644,9.29704,4.95366,0.27171,0.51233,7.28404,3.59618,103.14845,106.82311,60.78353,True,True,False,True,True,True
+UDD,udd_05.jpg,Fusion,fusion,True,2.84313,14.21318,5.21579,0.25231,0.46729,7.33979,4.02887,114.85408,154.30025,50.23913,True,True,False,True,True,True
+UDD,udd_05.jpg,UODD Pipeline,uodd_pipeline,False,2.85493,10.76257,5.57079,0.25351,0.40679,7.44004,5.25354,87.30687,157.43997,48.82201,True,True,False,True,True,True
+UDD,udd_05.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.96287,10.75664,5.76224,0.26793,0.40533,7.44058,5.51371,87.33928,158.24194,48.50101,True,True,False,True,True,True
+UDD,udd_06.jpg,Original,original,False,2.3921,1.55128,5.29335,0.21962,0.33315,6.80048,2.80101,41.74696,129.09756,31.51172,,,,,,
+UDD,udd_06.jpg,White Balance,white_balance,False,2.40791,2.00006,5.24242,0.22471,0.19996,6.64057,2.64644,18.26776,104.26183,27.85256,True,True,False,False,False,True
+UDD,udd_06.jpg,Histogram Equalization,histogram_equalization,False,2.77611,1.44771,5.88158,0.27926,0.42452,6.74219,7.04027,40.54831,148.31284,72.42466,False,True,False,False,True,True
+UDD,udd_06.jpg,CLAHE,clahe,False,2.82524,1.57516,5.90824,0.2898,0.39036,7.52634,6.00911,41.99669,136.20354,48.60984,True,True,False,True,True,True
+UDD,udd_06.jpg,Gamma Correction,gamma,False,2.32937,1.29667,5.34784,0.19959,0.30194,6.73235,2.72437,38.4169,146.02568,30.92378,False,False,False,False,False,False
+UDD,udd_06.jpg,Dehaze (UDCP),dehaze_udcp,False,2.71211,3.34255,5.38349,0.28756,0.40729,7.02575,3.74055,51.9754,94.37582,33.12719,True,True,False,True,True,True
+UDD,udd_06.jpg,Fusion,fusion,True,2.76687,3.8859,5.75959,0.26752,0.34287,7.59235,7.35636,35.58518,153.8002,54.48089,True,True,False,True,True,True
+UDD,udd_06.jpg,UODD Pipeline,uodd_pipeline,False,2.80528,1.92329,5.92259,0.28029,0.26566,7.48675,6.42317,17.8998,120.05486,46.96609,True,True,False,True,True,True
+UDD,udd_06.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.90803,3.43173,6.02449,0.28871,0.30018,7.4662,5.21717,32.38501,132.80136,44.69703,True,True,False,True,True,True
+UDD,udd_07.jpg,Original,original,False,2.14019,1.83703,5.06406,0.16585,0.31778,6.49421,1.33421,43.04119,101.97134,26.90855,,,,,,
+UDD,udd_07.jpg,White Balance,white_balance,False,2.13258,1.26413,4.96023,0.17682,0.1441,6.19069,1.30477,11.6332,74.18924,22.19237,False,True,False,False,False,False
+UDD,udd_07.jpg,Histogram Equalization,histogram_equalization,False,2.3529,1.38741,5.05445,0.22968,0.40995,6.50747,3.56403,38.16411,147.02834,70.85406,False,True,False,True,True,True
+UDD,udd_07.jpg,CLAHE,clahe,False,2.64693,1.80611,5.66431,0.25825,0.35601,6.96345,3.42311,42.99252,112.04138,33.58581,False,True,False,True,True,True
+UDD,udd_07.jpg,Gamma Correction,gamma,False,2.14495,0.99966,5.66135,0.12445,0.24008,6.39903,1.33929,35.51037,144.2506,25.47177,False,False,False,False,True,True
+UDD,udd_07.jpg,Dehaze (UDCP),dehaze_udcp,False,2.47159,2.88946,4.51949,0.29522,0.32889,6.52342,2.31622,35.78668,53.50766,27.06024,True,True,False,True,True,True
+UDD,udd_07.jpg,Fusion,fusion,True,2.72499,4.15872,5.52181,0.2733,0.38102,7.8481,6.63967,38.24146,137.03389,71.17851,True,True,False,True,True,True
+UDD,udd_07.jpg,UODD Pipeline,uodd_pipeline,False,2.30937,1.23235,4.94063,0.22813,0.18932,6.7083,2.41964,11.4567,86.30313,29.20569,False,True,False,True,True,True
+UDD,udd_07.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.78793,1.3074,6.21752,0.25593,0.18124,6.88305,4.30279,12.22612,122.6552,31.60896,False,True,False,True,True,True
+UDD,udd_08.jpg,Original,original,False,2.16553,2.74617,4.70589,0.19535,0.349,6.52211,1.5922,43.90483,88.45631,31.93898,,,,,,
+UDD,udd_08.jpg,White Balance,white_balance,False,2.08624,1.22898,4.44182,0.20695,0.17728,6.25469,1.54959,10.78694,65.10086,26.45754,False,True,False,False,False,False
+UDD,udd_08.jpg,Histogram Equalization,histogram_equalization,False,2.52723,2.45683,5.58668,0.22605,0.40236,6.3875,4.12473,39.82705,144.44398,70.96808,False,True,True,False,True,True
+UDD,udd_08.jpg,CLAHE,clahe,False,2.75119,2.72032,5.60417,0.28517,0.37333,6.97309,4.09459,43.97067,98.78797,34.52354,False,True,True,True,True,True
+UDD,udd_08.jpg,Gamma Correction,gamma,False,2.18776,1.64567,5.57631,0.13836,0.24847,6.5016,1.62888,34.84999,139.52512,30.79513,False,False,True,False,True,True
+UDD,udd_08.jpg,Dehaze (UDCP),dehaze_udcp,False,2.36028,2.37871,4.06115,0.30597,0.35958,6.3502,2.34205,30.03296,46.94673,27.67104,False,True,False,False,True,True
+UDD,udd_08.jpg,Fusion,fusion,True,2.63354,3.43065,5.15704,0.28359,0.39064,7.69841,6.60298,30.35533,117.32382,72.62697,True,True,True,True,True,True
+UDD,udd_08.jpg,UODD Pipeline,uodd_pipeline,False,2.54167,1.23105,5.27515,0.26549,0.2125,6.79376,3.57945,10.45441,77.38014,31.52186,False,True,False,True,True,True
+UDD,udd_08.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.97362,1.37522,6.48002,0.28565,0.20017,6.95189,5.34052,12.78778,113.4511,32.73159,False,True,True,True,True,True
+UDD,udd_09.jpg,Original,original,False,1.79484,-0.1462,4.99459,0.09064,0.3028,5.89978,0.72313,46.71121,129.12747,17.42954,,,,,,
+UDD,udd_09.jpg,White Balance,white_balance,False,1.89034,1.31822,5.0352,0.10245,0.13559,5.56459,0.78523,15.56563,92.05521,13.47851,True,True,False,False,True,True
+UDD,udd_09.jpg,Histogram Equalization,histogram_equalization,False,2.06679,-0.21636,4.53439,0.20527,0.40063,5.64273,4.22406,43.25122,156.05958,69.0864,False,True,False,False,True,True
+UDD,udd_09.jpg,CLAHE,clahe,False,2.23164,-0.1811,5.42206,0.17778,0.32233,6.44342,2.11588,48.1553,132.56017,21.91762,False,True,False,True,True,True
+UDD,udd_09.jpg,Gamma Correction,gamma,False,1.88486,-0.34305,5.48693,0.07671,0.2529,5.77704,0.73367,42.73062,153.61162,15.53369,False,False,False,False,True,True
+UDD,udd_09.jpg,Dehaze (UDCP),dehaze_udcp,False,2.00626,1.06486,4.21575,0.20455,0.34626,5.52916,1.12502,29.77743,50.23533,14.83945,True,True,False,False,True,True
+UDD,udd_09.jpg,Fusion,fusion,True,2.51102,3.99367,5.25189,0.23705,0.36119,7.13714,4.12309,45.63914,107.26867,39.4073,True,True,False,True,True,True
+UDD,udd_09.jpg,UODD Pipeline,uodd_pipeline,False,1.73637,1.29363,4.03648,0.14206,0.15652,6.11529,1.30062,15.40886,98.80271,17.58367,True,True,False,True,True,False
+UDD,udd_09.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.47572,1.3087,5.93934,0.19157,0.1424,6.1736,3.10347,14.59683,133.38359,17.97023,True,True,False,True,True,True
+UDD,udd_10.jpg,Original,original,False,1.79664,1.44167,5.13616,0.06693,0.34776,6.77346,0.54568,70.55515,155.21519,29.23921,,,,,,
+UDD,udd_10.jpg,White Balance,white_balance,False,1.92522,3.19212,5.25961,0.07889,0.18766,6.37366,0.6645,25.67316,115.7063,22.61418,True,True,False,False,True,True
+UDD,udd_10.jpg,Histogram Equalization,histogram_equalization,False,1.61712,1.21606,3.87104,0.12299,0.42479,6.38099,1.14787,66.00408,159.57128,68.52023,False,True,False,False,True,False
+UDD,udd_10.jpg,CLAHE,clahe,False,2.17858,1.70465,5.52453,0.1396,0.35971,6.44056,1.7337,73.13288,156.2332,27.48522,True,True,False,False,True,True
+UDD,udd_10.jpg,Gamma Correction,gamma,False,1.81773,1.29481,5.23931,0.06546,0.33091,6.71017,0.57364,68.34246,161.92291,28.17105,False,False,False,False,True,True
+UDD,udd_10.jpg,Dehaze (UDCP),dehaze_udcp,False,2.04892,2.56208,4.82344,0.15448,0.43874,6.01172,0.9297,56.61255,74.83934,27.60662,True,True,False,False,True,True
+UDD,udd_10.jpg,Fusion,fusion,True,2.46131,6.54743,5.79947,0.15777,0.35587,7.39967,2.49103,53.17847,150.486,46.38568,True,True,False,True,True,True
+UDD,udd_10.jpg,UODD Pipeline,uodd_pipeline,False,1.59443,3.26045,3.86488,0.10102,0.19954,6.18228,0.93451,25.88071,120.55764,22.81883,True,True,False,False,True,False
+UDD,udd_10.jpg,Adaptive Color Correction (Mehak),adaptive,False,2.46025,3.21696,5.67934,0.19367,0.20451,6.32514,2.82916,26.27009,121.01095,23.37025,True,True,False,False,True,True
