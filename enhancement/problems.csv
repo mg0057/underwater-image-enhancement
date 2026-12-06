@@ -1,0 +1,31 @@
+dataset,image,num_problems,problems
+UODD,uodd_01.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UODD,uodd_02.jpg,3,Green color cast; Low contrast; Noise
+UODD,uodd_03.jpg,3,Green color cast; Low contrast; Noise
+UODD,uodd_04.jpg,3,Green color cast; Low contrast; Noise
+UODD,uodd_05.jpg,2,Green color cast; Low contrast
+UODD,uodd_06.jpg,4,Green color cast; Low contrast; Poor brightness; Loss of details (blur)
+UODD,uodd_07.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UODD,uodd_08.jpg,3,Low contrast; Poor brightness; Loss of details (blur)
+UODD,uodd_09.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UODD,uodd_10.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+RUOD,ruod_01.jpg,2,Green color cast; Low contrast
+RUOD,ruod_02.jpg,2,Green color cast; Low contrast
+RUOD,ruod_03.jpg,2,Green color cast; Low contrast
+RUOD,ruod_04.jpg,2,Blue color cast; Low contrast
+RUOD,ruod_05.jpg,3,Low contrast; Haze; Loss of details (blur)
+RUOD,ruod_06.jpg,3,Blue color cast; Loss of details (blur); Uneven illumination
+RUOD,ruod_07.jpg,3,Low contrast; Poor brightness; Loss of details (blur)
+RUOD,ruod_08.jpg,3,Blue color cast; Low contrast; Loss of details (blur)
+RUOD,ruod_09.jpg,3,Blue color cast; Low contrast; Poor brightness
+RUOD,ruod_10.jpg,2,Blue color cast; Uneven illumination
+UDD,udd_01.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UDD,udd_02.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UDD,udd_03.jpg,3,Green color cast; Loss of details (blur); Uneven illumination
+UDD,udd_04.jpg,3,Green color cast; Loss of details (blur); Uneven illumination
+UDD,udd_05.jpg,2,Green color cast; Loss of details (blur)
+UDD,udd_06.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UDD,udd_07.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UDD,udd_08.jpg,4,Green color cast; Low contrast; Poor brightness; Loss of details (blur)
+UDD,udd_09.jpg,3,Green color cast; Low contrast; Loss of details (blur)
+UDD,udd_10.jpg,3,Green color cast; Low contrast; Loss of details (blur)
