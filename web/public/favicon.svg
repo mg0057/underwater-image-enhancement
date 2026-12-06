@@ -1,0 +1,11 @@
+<!-- Favicon: a simple blue water drop with a light shine. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a9ad9"/>
+      <stop offset="1" stop-color="#0b2f4a"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 2 C16 2 5 14.5 5 20.5 A11 11 0 0 0 27 20.5 C27 14.5 16 2 16 2 Z" fill="url(#water)"/>
+  <path d="M10.5 20 A5.5 5.5 0 0 0 14 25.5" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+</svg>
