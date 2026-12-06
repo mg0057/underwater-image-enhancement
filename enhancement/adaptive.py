@@ -59,6 +59,11 @@ THRESHOLDS = {
 # techniques.py.)
 # ---------------------------------------------------------------------------
 PARAMS = {
+    # How much haze the adaptive pipeline removes (omega in UDCP). The
+    # original DCP paper uses 0.95; 0.85 keeps some natural haze, so far
+    # water does not become blocky or over-colored (v3).
+    "dehaze_omega": 0.85,
+
     # Safety check: if dehazing makes the mean brightness fall below this
     # fraction of the brightness before dehazing, the dehaze is undone.
     "dehaze_min_brightness_ratio": 0.7,
@@ -120,7 +125,7 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
     # 1. Haze -> UDCP dehazing (with a brightness safety check)
     m = measure_now(out)
     if m["haze_udcp"] > t["haze_udcp"]:
-        candidate = dehaze_udcp(out)
+        candidate = dehaze_udcp(out, omega=p["dehaze_omega"])
         before = m["brightness"]
         after = measure_now(candidate)["brightness"]
         min_allowed = p["dehaze_min_brightness_ratio"] * before
@@ -134,8 +139,9 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
         else:
             out = candidate
             dehazed = True
-            steps.append(f"UDCP dehaze applied because haze_udcp = "
-                         f"{m['haze_udcp']:.1f} > {t['haze_udcp']} "
+            steps.append(f"UDCP dehaze (omega {p['dehaze_omega']}) applied "
+                         f"because haze_udcp = {m['haze_udcp']:.1f} > "
+                         f"{t['haze_udcp']} "
                          f"(brightness {before:.1f} -> {after:.1f})")
     else:
         steps.append(f"UDCP dehaze skipped: haze_udcp = "

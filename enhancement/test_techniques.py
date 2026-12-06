@@ -31,8 +31,9 @@ OUT_DIR = SCRIPT_DIR / "figures" / "techniques_test"
 # Added to the figure file names. v1 (no suffix) = first version of the
 # techniques; "_v2" = after fixing UDCP over-correction and adding limits to
 # the adaptive pipeline. Old figures are kept for the before/after in the
-# report. Change this for the next version.
-FIGURE_SUFFIX = "_v2"
+# report. "_v3" = WB gain cap in params, adaptive dehaze omega 0.85.
+# Change this for the next version.
+FIGURE_SUFFIX = "_v3"
 
 # One test image per dataset, chosen to show that dataset's main problems
 # (see problems.csv from Task 1).

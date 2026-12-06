@@ -30,11 +30,23 @@ import numpy as np
 # these as their default values, so changing a number here changes the
 # technique everywhere (test script, pipelines, web outputs).
 # ---------------------------------------------------------------------------
+WB_PARAMS = {
+    # Largest gain (multiplier) any channel may get in Gray World white
+    # balance. Red is weak underwater, so it gets the largest gain; red also
+    # carries the most noise and JPEG color artifacts, and a big gain turns
+    # them into red speckle and pink tints. 3.0 = red may be at most
+    # tripled. (Example: udd_10 needs gain 2.07 on red, uodd_01 needs 1.22,
+    # so 3.0 only stops extreme cases.) Use float("inf") for no limit.
+    "max_gain": 3.0,
+}
+
 DEHAZE_PARAMS = {
     # Patch size for the dark channel (He et al. used 15x15).
     "patch": 15,
-    # How much haze to remove (1.0 = all). 0.95 keeps a little haze so far
-    # objects still look far away (looks more natural).
+    # omega = how much haze to remove (1.0 = all of it). 0.95 is the value
+    # from the original Dark Channel Prior paper (He et al.) and is the
+    # default for the plain technique. The adaptive pipeline uses its own,
+    # gentler value (PARAMS["dehaze_omega"] = 0.85 in adaptive.py).
     "omega": 0.95,
     # Lowest allowed transmission. Very hazy areas have t near 0, and
     # dividing by a tiny t blows up colors and noise. Raised from 0.1 to
@@ -89,7 +101,7 @@ def to_uint8(img):
 # ---------------------------------------------------------------------------
 # 1. White balance (Gray World)
 # ---------------------------------------------------------------------------
-def white_balance_grayworld(img, max_gain=3.0):
+def white_balance_grayworld(img, max_gain=WB_PARAMS["max_gain"]):
     """Remove a color cast with the Gray World assumption.
 
     Fixes: color cast (green or blue tint).
@@ -106,7 +118,8 @@ def white_balance_grayworld(img, max_gain=3.0):
          so all three means become equal -> the tint is removed.
 
     max_gain limits how much one channel can be boosted. If red is almost
-    zero, a huge gain would only amplify noise and JPEG blocks.
+    zero, a huge gain would only amplify noise and JPEG blocks (red speckle,
+    pink tints). With the cap, a very weak red is only partly corrected.
     """
     f = img.astype(np.float32)
     means = f.reshape(-1, 3).mean(axis=0)          # [mean_B, mean_G, mean_R]
@@ -355,7 +368,10 @@ def dehaze_udcp(img,
          color as A.
       3. Transmission: divide the image by A, take its dark channel again,
          then  t = 1 - omega * dark_channel(I / A).
-         omega (0.95) keeps a little haze so the result looks natural.
+         omega (how much haze to remove: 0.95 in the original paper)
+         keeps a little haze so the result looks natural. Lower omega
+         (e.g. 0.85) keeps more haze, but also boosts the water less, so
+         there are fewer blocky / over-colored areas.
       4. Refine t with a guided filter (guided by the grayscale image).
          The raw t is blocky (15x15 patches); the guided filter makes it
          follow the real object edges, which prevents halos.
