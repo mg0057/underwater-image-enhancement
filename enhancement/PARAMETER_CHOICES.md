@@ -1,6 +1,6 @@
 # Final Parameter Choices
 
-Underwater Image Enhancement & Web-Based Visualization — SED327 Digital Image Processing
+Underwater Image Enhancement & Web-Based Visualization — Advanced Web Engineering
 Mehak Gul (23FA-033-ST)
 
 The final parameters of the three enhancement pipelines were chosen in Step 3.4 from two sources:

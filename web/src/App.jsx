@@ -20,7 +20,7 @@ export default function App() {
 
       <footer className="app-footer">
         <div className="container">
-          Mehak Gul | Roll No. 23FA-033-ST | SED327 Digital Image Processing |
+          Mehak Gul | Roll No. 23FA-033-ST | Advanced Web Engineering |
           UIT University Karachi
         </div>
       </footer>

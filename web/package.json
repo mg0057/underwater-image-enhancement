@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Underwater Image Enhancement & Web-Based Visualization (SED327) - React front end",
+  "description": "Underwater Image Enhancement & Web-Based Visualization (Advanced Web Engineering) - React front end",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

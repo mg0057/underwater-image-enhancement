@@ -1,6 +1,6 @@
 # Underwater Image Enhancement & Web-Based Visualization
 
-**Course:** SED327 – Digital Image Processing
+**Course:** Advanced Web Engineering
 **University:** UIT University
 **Student:** Mehak Gul
 **Roll No.:** 23FA-033-ST
