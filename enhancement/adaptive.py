@@ -34,8 +34,9 @@ import cv2
 from analyze import (brightness, color_cast_score, color_means, contrast,
                      noise_level, resize_to_max_width, sharpness,
                      underwater_dark_channel_mean)
-from techniques import (clahe, dehaze_udcp, denoise, gamma_correction,
-                        auto_gamma_value, sharpen, white_balance_grayworld)
+from techniques import (DEHAZE_PARAMS, WB_PARAMS, auto_gamma_value, clahe,
+                        dehaze_udcp, denoise, gamma_correction, sharpen,
+                        white_balance_grayworld)
 
 PIPELINE_NAME = "Adaptive Color Correction (Mehak)"
 
@@ -63,6 +64,11 @@ PARAMS = {
     # original DCP paper uses 0.95; 0.85 keeps some natural haze, so far
     # water does not become blocky or over-colored (v3).
     "dehaze_omega": 0.85,
+    # Lowest transmission and white-balance gain cap. Same values as the
+    # plain techniques (DEHAZE_PARAMS / WB_PARAMS in techniques.py); listed
+    # here so experiments can change them for this pipeline only.
+    "dehaze_t_min": DEHAZE_PARAMS["t_min"],
+    "wb_max_gain": WB_PARAMS["max_gain"],
 
     # Safety check: if dehazing makes the mean brightness fall below this
     # fraction of the brightness before dehazing, the dehaze is undone.
@@ -117,7 +123,7 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
                 or skipped and why (with the measured value and the limit)
     """
     t = thresholds
-    p = params
+    p = {**PARAMS, **params}  # params may override only some settings
     out = img.copy()
     steps = []
     dehazed = False
@@ -125,7 +131,8 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
     # 1. Haze -> UDCP dehazing (with a brightness safety check)
     m = measure_now(out)
     if m["haze_udcp"] > t["haze_udcp"]:
-        candidate = dehaze_udcp(out, omega=p["dehaze_omega"])
+        candidate = dehaze_udcp(out, omega=p["dehaze_omega"],
+                                t_min=p["dehaze_t_min"])
         before = m["brightness"]
         after = measure_now(candidate)["brightness"]
         min_allowed = p["dehaze_min_brightness_ratio"] * before
@@ -150,7 +157,7 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
     # 2. Color cast -> Gray World white balance
     m = measure_now(out)
     if m["color_cast"] > t["color_cast"]:
-        out = white_balance_grayworld(out)
+        out = white_balance_grayworld(out, max_gain=p["wb_max_gain"])
         steps.append(f"White balance applied because color cast = "
                      f"{m['color_cast']:.1f} > {t['color_cast']}")
     else:

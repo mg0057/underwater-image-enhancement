@@ -1,0 +1,25 @@
+parameter,dataset,tested,best_uiqm,best_uciqe,warning
+clahe_clip,UODD,in pipeline,4,4,"WARNING: best UIQM is the most extreme value tested (4) - possible over-enhancement, check the grid by eye"
+clahe_clip,RUOD,in pipeline,4 / 2,4,
+clahe_clip,UDD,on WB image,4,4,"WARNING: best UIQM is the most extreme value tested (4) - possible over-enhancement, check the grid by eye"
+clahe_tile,UODD,in pipeline,8 / 4,4,
+clahe_tile,RUOD,in pipeline,8 / 16,4,
+clahe_tile,UDD,on WB image,16,4,"NOTE: best UIQM is the weakest value tested (16) - this step may not help here, or an even weaker value may be better"
+gamma,UODD,on WB image,1,1.5,
+gamma,RUOD,on WB image,0.6,1.5,"WARNING: best UIQM is the most extreme value tested (0.6) - possible over-enhancement, check the grid by eye"
+gamma,UDD,in pipeline,0.6 / 1,1.5,
+sharpen_amount,UODD,in pipeline,0.5 / 2,2,
+sharpen_amount,RUOD,in pipeline,2,2,"WARNING: best UIQM is the most extreme value tested (2) - possible over-enhancement, check the grid by eye"
+sharpen_amount,UDD,in pipeline,2,1.5 / 0.5 / 1,"WARNING: best UIQM is the most extreme value tested (2) - possible over-enhancement, check the grid by eye"
+denoise_h,UODD,in pipeline,3,3,"NOTE: best UIQM is the weakest value tested (3) - this step may not help here, or an even weaker value may be better"
+denoise_h,RUOD,in pipeline,3,3 / 5 / 7 / 10,"NOTE: best UIQM is the weakest value tested (3) - this step may not help here, or an even weaker value may be better"
+denoise_h,UDD,on WB image,3,3,"NOTE: best UIQM is the weakest value tested (3) - this step may not help here, or an even weaker value may be better"
+wb_max_gain,UODD,in pipeline,2.5 / 4 / 3 / no limit / 2,2 / 2.5 / 3 / 4 / no limit,no meaningful effect on UIQM: all values within 0.005 of each other
+wb_max_gain,RUOD,in pipeline,no limit,2.5 / 3 / no limit,"WARNING: best UIQM is the most extreme value tested (no limit) - possible over-enhancement, check the grid by eye"
+wb_max_gain,UDD,in pipeline,no limit / 4 / 3,2,
+dehaze_omega,UODD,on WB image,0.85 / 0.9 / 0.8,0.95,
+dehaze_omega,RUOD,in pipeline,0.9,0.95,
+dehaze_omega,UDD,on WB image,0.9 / 0.85 / 0.95,0.95,
+dehaze_t_min,UODD,on WB image,0.1 / 0.2,0.1 / 0.2,
+dehaze_t_min,RUOD,in pipeline,0.1 / 0.2,0.3 / 0.1 / 0.2,
+dehaze_t_min,UDD,on WB image,0.3 / 0.2,0.2 / 0.3 / 0.1,

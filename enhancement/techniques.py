@@ -82,6 +82,7 @@ UODD_PIPELINE_PARAMS = {
     "clahe_tile": 8,          # CLAHE grid: 8x8 tiles
     "denoise_strength": 5,    # light Non-Local Means denoising
     "sharpen_amount": 1.0,    # unsharp-mask strength
+    "wb_max_gain": WB_PARAMS["max_gain"],  # same cap as the plain WB
 }
 
 
@@ -491,7 +492,8 @@ def fusion(img,
            levels=None,
            delta=FUSION_PARAMS["delta"],
            stretch_low=FUSION_PARAMS["stretch_low"],
-           stretch_high=FUSION_PARAMS["stretch_high"]):
+           stretch_high=FUSION_PARAMS["stretch_high"],
+           wb_max_gain=WB_PARAMS["max_gain"]):
     """Multi-scale fusion (Ancuti et al., "Color Balance and Fusion for
     Underwater Image Enhancement", 2018).
 
@@ -531,7 +533,7 @@ def fusion(img,
          (e.g. UDD turned red, RUOD turned cyan).
     """
     # Step 1: white balance
-    wb = white_balance_grayworld(img)
+    wb = white_balance_grayworld(img, max_gain=wb_max_gain)
 
     # Step 2: two inputs
     inputs = [
@@ -569,7 +571,7 @@ def fusion(img,
 # ---------------------------------------------------------------------------
 # Pipelines
 # ---------------------------------------------------------------------------
-def uodd_pipeline(img):
+def uodd_pipeline(img, params=None):
     """UODD: White balance -> CLAHE -> light denoise -> sharpen.
 
     Task 1 found: green color cast, low contrast, blur, some noise
@@ -580,18 +582,21 @@ def uodd_pipeline(img):
       3. Light denoising removes noise (and noise boosted by CLAHE)...
       4. ...before sharpening, so sharpening boosts details, not noise.
     """
-    p = UODD_PIPELINE_PARAMS
-    out = white_balance_grayworld(img)
+    # params: optional {name: value} to override UODD_PIPELINE_PARAMS for
+    # one call (used by experiments.py); the defaults are not changed.
+    p = {**UODD_PIPELINE_PARAMS, **(params or {})}
+    out = white_balance_grayworld(img, max_gain=p["wb_max_gain"])
     out = clahe(out, clip_limit=p["clahe_clip"], tile_size=p["clahe_tile"])
     out = denoise(out, strength=p["denoise_strength"])
     return sharpen(out, amount=p["sharpen_amount"])
 
 
-def udd_pipeline(img):
+def udd_pipeline(img, **fusion_args):
     """UDD: multi-scale fusion.
 
     Task 1 found: green cast (10/10), blur (10/10), low contrast (7/10).
     Fusion fixes all three together: white balance for the cast, the gamma
     input for contrast and the sharpened input for detail.
     """
-    return fusion(img)
+    # fusion_args: optional overrides, e.g. gamma=1.0 (used by experiments.py)
+    return fusion(img, **fusion_args)
