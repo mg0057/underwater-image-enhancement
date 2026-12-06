@@ -38,8 +38,10 @@ THRESHOLDS = {
     "low_contrast": 45,
     # Brightness: mean of V (HSV). Below this, the image looks too dark.
     "low_brightness": 100,
-    # Haze: mean of the dark channel. Clear images have a dark channel near 0
-    # (some pixel in every patch is dark). Above this, the image looks foggy.
+    # Haze: mean of the UNDERWATER dark channel (UDCP, G and B only). Clear
+    # images have a dark channel near 0 (some pixel in every patch is dark).
+    # Above this, the image looks foggy. (The normal DCP value is saved too,
+    # for comparison, but it is not used for detection - see below.)
     "haze": 60,
     # Noise: estimated standard deviation of the noise. Above this, the noise
     # (grain) becomes visible.
@@ -156,7 +158,7 @@ def contrast(gray):
 
 
 def dark_channel_mean(img, patch=DARK_CHANNEL_PATCH):
-    """Mean of the dark channel (0-255), used as the haze level.
+    """Mean of the normal dark channel, DCP (0-255). Saved as "haze_dcp".
 
     Dark channel = for each pixel, take the smallest of R, G, B, then take the
     smallest value in the 15x15 patch around it. In a clear image almost every
@@ -167,11 +169,32 @@ def dark_channel_mean(img, patch=DARK_CHANNEL_PATCH):
 
     Note: underwater, the red channel is almost always low (red light is
     absorbed), which pulls the dark channel down. So this measure can
-    underestimate haze in strongly tinted images.
+    underestimate haze in strongly tinted images. That is why we also
+    compute the underwater dark channel below, and use that one to detect
+    haze.
     """
     min_rgb = img.min(axis=2)  # smallest of B, G, R at each pixel
     kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (patch, patch))
     dark = cv2.erode(min_rgb, kernel)  # erode = minimum filter over the patch
+    return dark.mean()
+
+
+def underwater_dark_channel_mean(img, patch=DARK_CHANNEL_PATCH):
+    """Mean of the underwater dark channel, UDCP (0-255). Saved as "haze_udcp".
+
+    Same idea as the normal dark channel, but it ignores the red channel and
+    uses only green and blue. (Drews et al., "Transmission Estimation in
+    Underwater Single Images", 2013.)
+
+    Why: underwater, red light is absorbed after a few meters, so red is
+    dark almost everywhere - even in hazy areas. With red included, the
+    minimum is always small and the image looks "clear" when it is not.
+    Green and blue travel further in water, so they still show the foggy
+    veil. Higher mean = more haze.
+    """
+    min_gb = img[:, :, :2].min(axis=2)  # OpenCV order is B, G, R -> take B, G
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (patch, patch))
+    dark = cv2.erode(min_gb, kernel)  # minimum filter over the 15x15 patch
     return dark.mean()
 
 
@@ -224,7 +247,8 @@ def measure(img):
         "color_cast": color_cast_score(mean_r, mean_g, mean_b),
         "brightness": brightness(img),
         "contrast": contrast(gray),
-        "haze": dark_channel_mean(img),
+        "haze_dcp": dark_channel_mean(img),
+        "haze_udcp": underwater_dark_channel_mean(img),
         "noise": noise_level(gray),
         "sharpness": sharpness(gray),
         "illumination_std": illumination_unevenness(gray),
@@ -255,7 +279,7 @@ def detect_problems(row, t=THRESHOLDS):
         problems.append("Low contrast")
     if row["brightness"] < t["low_brightness"]:
         problems.append("Poor brightness")
-    if row["haze"] > t["haze"]:
+    if row["haze_udcp"] > t["haze"]:  # UDCP, not DCP (see function above)
         problems.append("Haze")
     if row["noise"] > t["noise"]:
         problems.append("Noise")
@@ -350,19 +374,22 @@ def plot_samples_with_histograms(dataset, paths, out_path):
 def plot_dataset_comparison(averages, out_path):
     """Grouped bar chart: average brightness, contrast, haze and color cast.
 
-    All four are on the same 0-255 pixel scale, so one y-axis is fair.
+    Both haze measures are shown side by side, so the report can compare
+    the normal dark channel (DCP) with the underwater one (UDCP).
+    All five are on the same 0-255 pixel scale, so one y-axis is fair.
     """
     metrics = [
         ("brightness", "Brightness\n(mean V)"),
         ("contrast", "Contrast\n(gray std)"),
-        ("haze", "Haze\n(dark channel mean)"),
+        ("haze_dcp", "Haze - DCP\n(dark channel, R G B)"),
+        ("haze_udcp", "Haze - UDCP\n(dark channel, G B only)"),
         ("color_cast", "Color cast\n(max - min RGB mean)"),
     ]
     datasets = list(averages.index)
     x = np.arange(len(metrics))
     bar_w = 0.26
 
-    fig, ax = plt.subplots(figsize=(10, 5.5))
+    fig, ax = plt.subplots(figsize=(12, 5.5))
     for i, ds in enumerate(datasets):
         values = [averages.loc[ds, key] for key, _ in metrics]
         offset = (i - (len(datasets) - 1) / 2) * bar_w
@@ -418,7 +445,7 @@ def main():
 
     # 2. Average values per dataset
     metric_cols = ["mean_r", "mean_g", "mean_b", "color_cast", "brightness",
-                   "contrast", "haze", "noise", "sharpness",
+                   "contrast", "haze_dcp", "haze_udcp", "noise", "sharpness",
                    "illumination_std"]
     averages = df.groupby("dataset", sort=False)[metric_cols].mean()
     print("\nAverage values per dataset")
