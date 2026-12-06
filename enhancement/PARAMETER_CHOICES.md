@@ -18,7 +18,7 @@ Values within 0.005 UIQM of the best (about 0.2%) are treated as **tied**. ⚠ m
 |---|---|---|
 | UODD pipeline | UODD | White balance (max gain 3.0) → CLAHE (clip 2.0, 8×8) → Denoise (h = 3) → Sharpen (0.5). No gamma step. |
 | Adaptive Color Correction (Mehak) | RUOD | Each step only runs if the image needs it: UDCP dehaze (omega 0.85, t_min 0.2) → White balance (max gain 3.0) → Gamma (auto, clamped 0.6–1.5) → CLAHE (clip 2.0, 1.5 after dehaze, 8×8) → Denoise (h = 3) → Sharpen (1.5) |
-| Fusion | UDD | White balance (max gain 3.0) → inputs: gamma 1.3 and sharpen 1.5 → multi-scale fusion → 1–99% contrast stretch |
+| Fusion | UDD | White balance (max gain 3.0) → inputs: gamma 1.0 (= the white-balanced image) and sharpen 1.5 → multi-scale fusion → 1–99% contrast stretch |
 | Standalone `dehaze_udcp` | — | omega 0.9, t_min 0.2, red max gain 1.5 |
 
 ## Parameter table
@@ -30,7 +30,7 @@ Values within 0.005 UIQM of the best (about 0.2%) are treated as **tied**. ⚠ m
 | CLAHE tile size | UODD pipeline, Adaptive (RUOD) | 4×4, 8×8, 16×16 | UODD: 8 / 4 tied (2.686); RUOD: 8 / 16 tied (2.472) | **8×8** (unchanged) | Tied best in both pipelines that use CLAHE. | — |
 | Gamma | UODD pipeline | 0.6, 0.8, 1.0, 1.2, 1.5 (on WB image) | 1.0 (2.731) | **No gamma step** | The best value is 1.0, which means no change. Task 1 found only 2/10 UODD images too dark. | — |
 | Gamma | Adaptive (RUOD) | 0.6, 0.8, 1.0, 1.2, 1.5 (on WB image) | 0.6 (1.938) ⚠ | **Automatic, clamped 0.6–1.5** (unchanged) | Gamma is computed per image from its brightness and only used when the image is dark. A fixed brightening gamma for all images is not wanted. | Gamma alone cannot remove haze (RUOD stays foggy). |
-| Gamma | Fusion (UDD) | 0.6, 0.8, 1.0, 1.2, 1.5 | 0.6 / 1.0 tied (2.645 / 2.644) | **1.3** (unchanged) | 1.3 was not in the tested list. UIQM was a little higher at 0.6–1.0 than at 1.2–1.5 (about 2.61), but UCIQE was highest at 1.5 (0.405). 1.3 is kept as the in-between value; the original fusion method also uses a darkening gamma for this input. | — |
+| Gamma | Fusion (UDD) | Step 3.4: 0.6, 0.8, 1.0, 1.2, 1.5. Follow-up check: 0.8, 1.0, 1.2, 1.3, 1.5 (final settings) | Step 3.4: 0.6 / 1.0 tied (2.645 / 2.644). Check: 1.0 (2.685) | **1.0** (was 1.3) | The old default 1.3 was not in the Step 3.4 list, so it was checked separately (`fusion_gamma_check.py`). UIQM at 1.0 was 0.044 higher than at 1.3 (2.685 vs 2.641). The rule was to keep 1.3 only if it was within 0.01 UIQM *and* looked better by eye, so it was changed to 1.0. UCIQE differed very little (0.400 vs 0.404). | Almost no visible difference between the gamma values; 1.3 only makes shadows a little darker (rock in `udd_04`). See `figures/experiments/fusion_gamma_check_grid.png`. |
 | Sharpen amount | UODD pipeline | 0.5, 1.0, 1.5, 2.0 | 0.5 / 2.0 tied (2.722 / 2.721) | **0.5** (was 1.0) | Tied best. UODD images are small (mostly 400×300) JPEGs, and stronger sharpening amplifies their JPEG noise. | Sharpen 2.0 shows JPEG blocks in water. |
 | Sharpen amount | Adaptive (RUOD) | 0.5, 1.0, 1.5, 2.0 | 2.0 (2.543) ⚠ | **1.5** (was 1.0) | Clear gain over 1.0 (2.516 vs 2.472) without going to the most extreme value. | Sharpen 2.0 shows JPEG blocks in water. |
 | Sharpen amount | Fusion (UDD) | 0.5, 1.0, 1.5, 2.0 | 2.0 (2.679) ⚠ | **1.5** (was 1.0) | Gain over 1.0 (2.641 vs 2.603); tied best UCIQE (0.4037). | Sharpen 2.0 shows JPEG blocks in water. |

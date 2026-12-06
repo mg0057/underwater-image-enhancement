@@ -58,7 +58,7 @@ TECHNIQUES = [
     ("Fusion (Ancuti, sharpen 1.5)\n+ 1-99% stretch (all channels)", T.fusion),
     ("UODD pipeline: WB > CLAHE 2.0\n> Denoise h=3 > Sharpen 0.5",
      T.uodd_pipeline),
-    ("UDD pipeline\nFusion (gamma 1.3, sharpen 1.5)", T.udd_pipeline),
+    ("UDD pipeline\nFusion (gamma 1.0, sharpen 1.5)", T.udd_pipeline),
 ]
 
 

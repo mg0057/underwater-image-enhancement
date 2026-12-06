@@ -76,11 +76,13 @@ DEHAZE_PARAMS = {
 
 FUSION_PARAMS = {
     # Gamma for input 1 (> 1 darkens a little, increasing global contrast).
-    # 1.3 (unchanged, UDD pipeline): 1.3 itself was not in the tested list.
-    # UIQM was a little higher at 0.6-1.0 (2.64) than at 1.2-1.5 (2.61), but
-    # UCIQE was highest at 1.5 (0.405), so 1.3 is kept as the in-between
-    # value (the paper also uses a darkening gamma for this input).
-    "gamma": 1.3,
+    # 1.0 (was 1.3, UDD pipeline): fusion gamma check (fusion_gamma_check.py,
+    # final settings, 10 UDD images) gave UIQM 2.685 at 1.0 vs 2.641 at 1.3
+    # (+0.044, more than the 0.01 limit for keeping 1.3), the best of
+    # 0.8-1.5. UCIQE was 0.400 vs 0.404 (tiny difference). By eye the gammas
+    # look almost the same; 1.3 only darkens shadows a little (rock in
+    # udd_04). With 1.0, input 1 is the white-balanced image itself.
+    "gamma": 1.0,
     # Unsharp-mask strength for input 2.
     # 1.5 (was 1.0, UDD pipeline): UIQM 2.641 vs 2.603 at 1.0, and tied best
     # UCIQE (0.4037). 2.0 scored highest UIQM (2.679) but shows JPEG blocks
@@ -539,7 +541,9 @@ def fusion(img,
       1. White balance (Gray World) to remove the color cast.
       2. Input 1 = gamma-corrected white-balanced image (gamma > 1 makes it a
          bit darker and increases global contrast between dark and bright
-         areas).
+         areas). Our final default is gamma 1.0 (no change): on UDD it scored
+         higher UIQM than 1.3, so input 1 is the white-balanced image itself
+         (see FUSION_PARAMS).
          Input 2 = sharpened white-balanced image (recovers edges and fine
          details).
       3. For each input compute three weight maps (where is it good?):
