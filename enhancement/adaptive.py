@@ -58,11 +58,16 @@ THRESHOLDS = {
 # PARAMS: how strong is each step, and the safety limits (v2).
 # (Dehaze settings such as t_min and red_max_gain are in DEHAZE_PARAMS in
 # techniques.py.)
+# FINAL VALUES were chosen from the Step 3.4 experiments (mean UIQM over the
+# 10 RUOD images, run inside this pipeline) and a visual check of the grids
+# in figures/experiments/. See PARAMETER_CHOICES.md.
 # ---------------------------------------------------------------------------
 PARAMS = {
     # How much haze the adaptive pipeline removes (omega in UDCP). The
     # original DCP paper uses 0.95; 0.85 keeps some natural haze, so far
     # water does not become blocky or over-colored (v3).
+    # 0.85 (unchanged): UIQM 2.472, almost equal to the best, 0.9 (2.478,
+    # 0.2% higher); 0.95 makes RUOD too dark and blue.
     "dehaze_omega": 0.85,
     # Lowest transmission and white-balance gain cap. Same values as the
     # plain techniques (DEHAZE_PARAMS / WB_PARAMS in techniques.py); listed
@@ -77,14 +82,21 @@ PARAMS = {
     # Gamma is limited to this range. Without a limit, a very dark image got
     # gamma = 0.37, which brightened it so much that JPEG blocks and noise
     # became clearly visible.
+    # 0.6-1.5, automatic (unchanged): the gamma value is computed per image
+    # from its brightness and only used for dark images. Fixed gamma on the
+    # white-balanced RUOD images scored best at 0.6 (1.938), the brightest
+    # extreme, but gamma alone cannot remove haze (RUOD stays foggy).
     "gamma_min": 0.6,
     "gamma_max": 1.5,
 
     # CLAHE clip limit. Lower after dehazing, because dehazing already
     # increased the contrast, and two strong contrast steps in a row
     # amplify artifacts.
+    # 2.0 (unchanged): tied best UIQM (2.472, with 2.474 at 4.0); clip 3-4
+    # makes the sand grainy.
     "clahe_clip": 2.0,
     "clahe_clip_after_dehaze": 1.5,
+    # 8 (unchanged): best UIQM (2.472, tied with 16x16 at 2.468).
     "clahe_tile": 8,
 
     # Light bilateral filter before CLAHE for small JPEG images.
@@ -94,8 +106,13 @@ PARAMS = {
                                   # are smoothed; real edges are kept
     "bilateral_sigma_space": 5,   # how far (in pixels) the smoothing reaches
 
-    "denoise_strength": 5,        # light Non-Local Means
-    "sharpen_amount": 1.0,        # unsharp-mask strength
+    # Light Non-Local Means. 3 (was 5): best UIQM (2.494 vs 2.472 at 5).
+    # Denoising only ran on 1/10 RUOD images (most are not noisy), and
+    # h=10 makes textures (e.g. urchin spines) look plastic.
+    "denoise_strength": 3,
+    # Unsharp-mask strength. 1.5 (was 1.0): UIQM 2.516 vs 2.472 at 1.0.
+    # 2.0 scored highest (2.543) but shows JPEG blocks in the water.
+    "sharpen_amount": 1.5,
 }
 
 

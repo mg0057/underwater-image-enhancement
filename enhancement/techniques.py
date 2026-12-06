@@ -29,6 +29,10 @@ import numpy as np
 # PARAMETERS: all tunable settings in one place. The functions below use
 # these as their default values, so changing a number here changes the
 # technique everywhere (test script, pipelines, web outputs).
+#
+# FINAL VALUES were chosen from the Step 3.4 experiments (experiments.py,
+# mean UIQM over the 10 images of each dataset) AND a visual check of the
+# grids in figures/experiments/. See PARAMETER_CHOICES.md for the full table.
 # ---------------------------------------------------------------------------
 WB_PARAMS = {
     # Largest gain (multiplier) any channel may get in Gray World white
@@ -37,6 +41,10 @@ WB_PARAMS = {
     # them into red speckle and pink tints. 3.0 = red may be at most
     # tripled. (Example: udd_10 needs gain 2.07 on red, uodd_01 needs 1.22,
     # so 3.0 only stops extreme cases.) Use float("inf") for no limit.
+    # 3.0 (unchanged): no meaningful UIQM effect on UODD (all within 0.005);
+    # on RUOD "no limit" scored higher (2.512 vs 2.472) and on UDD 3.0 was
+    # tied best, but no visible difference by eye - so the cap is kept as a
+    # safety limit for images with almost no red.
     "max_gain": 3.0,
 }
 
@@ -44,13 +52,16 @@ DEHAZE_PARAMS = {
     # Patch size for the dark channel (He et al. used 15x15).
     "patch": 15,
     # omega = how much haze to remove (1.0 = all of it). 0.95 is the value
-    # from the original Dark Channel Prior paper (He et al.) and is the
-    # default for the plain technique. The adaptive pipeline uses its own,
-    # gentler value (PARAMS["dehaze_omega"] = 0.85 in adaptive.py).
-    "omega": 0.95,
+    # from the original Dark Channel Prior paper (He et al.). The adaptive
+    # pipeline uses its own, gentler value (PARAMS["dehaze_omega"] = 0.85).
+    # 0.9 (was 0.95): best UIQM on UDD (2.347) and tied best on UODD (2.835
+    # vs 2.837); 0.95 made images too dark and blue.
+    "omega": 0.9,
     # Lowest allowed transmission. Very hazy areas have t near 0, and
     # dividing by a tiny t blows up colors and noise. Raised from 0.1 to
     # 0.2 (v2) because 0.1 over-boosted hazy areas and JPEG blocks.
+    # 0.2 (unchanged): tied best UIQM on all three datasets; 0.1 adds color
+    # noise in dark UDD water.
     "t_min": 0.2,
     # Red may become at most this many times its original value (v2).
     # UDCP estimates haze from G and B only, then applies the same
@@ -65,9 +76,16 @@ DEHAZE_PARAMS = {
 
 FUSION_PARAMS = {
     # Gamma for input 1 (> 1 darkens a little, increasing global contrast).
+    # 1.3 (unchanged, UDD pipeline): 1.3 itself was not in the tested list.
+    # UIQM was a little higher at 0.6-1.0 (2.64) than at 1.2-1.5 (2.61), but
+    # UCIQE was highest at 1.5 (0.405), so 1.3 is kept as the in-between
+    # value (the paper also uses a darkening gamma for this input).
     "gamma": 1.3,
     # Unsharp-mask strength for input 2.
-    "sharpen_amount": 1.0,
+    # 1.5 (was 1.0, UDD pipeline): UIQM 2.641 vs 2.603 at 1.0, and tied best
+    # UCIQE (0.4037). 2.0 scored highest UIQM (2.679) but shows JPEG blocks
+    # in the water.
+    "sharpen_amount": 1.5,
     # Small value added to every weight so no pixel gets weight 0 (paper).
     "delta": 0.1,
     # Final light contrast stretch after blending (v2), in percent. Fusion
@@ -78,11 +96,25 @@ FUSION_PARAMS = {
 }
 
 UODD_PIPELINE_PARAMS = {
-    "clahe_clip": 2.0,        # CLAHE clip limit
-    "clahe_tile": 8,          # CLAHE grid: 8x8 tiles
-    "denoise_strength": 5,    # light Non-Local Means denoising
-    "sharpen_amount": 1.0,    # unsharp-mask strength
-    "wb_max_gain": WB_PARAMS["max_gain"],  # same cap as the plain WB
+    # CLAHE clip limit. 2.0 (unchanged): UIQM keeps rising up to 4.0 (2.827),
+    # but clip 3-4 makes the sand grainy (over-enhancement).
+    "clahe_clip": 2.0,
+    # CLAHE grid: 8x8 tiles. 8 (unchanged): tied best UIQM (2.686, same as
+    # 4x4 at 2.685).
+    "clahe_tile": 8,
+    # Non-Local Means strength. 3 (was 5): best UIQM (2.792 vs 2.686 at 5);
+    # stronger values remove texture, and h=10 makes urchin spines look
+    # plastic.
+    "denoise_strength": 3,
+    # Unsharp-mask strength. 0.5 (was 1.0): tied best UIQM (2.722, with
+    # 2.721 at 2.0); higher values amplify JPEG noise in these small
+    # (mostly 400x300) images, and 2.0 shows JPEG blocks in the water.
+    "sharpen_amount": 0.5,
+    # Same cap as the plain white balance (3.0, see WB_PARAMS).
+    "wb_max_gain": WB_PARAMS["max_gain"],
+    # No gamma step in this pipeline: Task 1 found only 2/10 UODD images too
+    # dark, and gamma on the white-balanced image scored best at 1.0
+    # (= no change).
 }
 
 
@@ -572,7 +604,7 @@ def fusion(img,
 # Pipelines
 # ---------------------------------------------------------------------------
 def uodd_pipeline(img, params=None):
-    """UODD: White balance -> CLAHE -> light denoise -> sharpen.
+    """UODD: White balance -> CLAHE -> light denoise -> gentle sharpen.
 
     Task 1 found: green color cast, low contrast, blur, some noise
     (small 400x300 JPEGs).

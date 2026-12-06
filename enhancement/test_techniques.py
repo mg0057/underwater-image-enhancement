@@ -32,8 +32,9 @@ OUT_DIR = SCRIPT_DIR / "figures" / "techniques_test"
 # techniques; "_v2" = after fixing UDCP over-correction and adding limits to
 # the adaptive pipeline. Old figures are kept for the before/after in the
 # report. "_v3" = WB gain cap in params, adaptive dehaze omega 0.85.
-# Change this for the next version.
-FIGURE_SUFFIX = "_v3"
+# "_final" = final parameter choices from the Step 3.4 experiments
+# (see PARAMETER_CHOICES.md). Change this for the next version.
+FIGURE_SUFFIX = "_final"
 
 # One test image per dataset, chosen to show that dataset's main problems
 # (see problems.csv from Task 1).
@@ -52,10 +53,12 @@ TECHNIQUES = [
     ("Contrast stretch (1-99%)", T.contrast_stretch),
     ("Denoise (NL-means, h=5)", T.denoise),
     ("Sharpen (unsharp, amount 1)", T.sharpen),
-    ("Dehaze (UDCP + guided filter,\nred <= 1.5x, t_min 0.2)", T.dehaze_udcp),
-    ("Fusion (Ancuti)\n+ 1-99% stretch (all channels)", T.fusion),
-    ("UODD pipeline\nWB > CLAHE > Denoise > Sharpen", T.uodd_pipeline),
-    ("UDD pipeline\nFusion", T.udd_pipeline),
+    ("Dehaze (UDCP + guided filter,\nomega 0.9, red <= 1.5x, t_min 0.2)",
+     T.dehaze_udcp),
+    ("Fusion (Ancuti, sharpen 1.5)\n+ 1-99% stretch (all channels)", T.fusion),
+    ("UODD pipeline: WB > CLAHE 2.0\n> Denoise h=3 > Sharpen 0.5",
+     T.uodd_pipeline),
+    ("UDD pipeline\nFusion (gamma 1.3, sharpen 1.5)", T.udd_pipeline),
 ]
 
 
