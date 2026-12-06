@@ -26,6 +26,54 @@ import numpy as np
 
 
 # ---------------------------------------------------------------------------
+# PARAMETERS: all tunable settings in one place. The functions below use
+# these as their default values, so changing a number here changes the
+# technique everywhere (test script, pipelines, web outputs).
+# ---------------------------------------------------------------------------
+DEHAZE_PARAMS = {
+    # Patch size for the dark channel (He et al. used 15x15).
+    "patch": 15,
+    # How much haze to remove (1.0 = all). 0.95 keeps a little haze so far
+    # objects still look far away (looks more natural).
+    "omega": 0.95,
+    # Lowest allowed transmission. Very hazy areas have t near 0, and
+    # dividing by a tiny t blows up colors and noise. Raised from 0.1 to
+    # 0.2 (v2) because 0.1 over-boosted hazy areas and JPEG blocks.
+    "t_min": 0.2,
+    # Red may become at most this many times its original value (v2).
+    # UDCP estimates haze from G and B only, then applies the same
+    # correction to red. Red is very weak underwater, so without this
+    # limit it was boosted far too much (e.g. a turtle turned bright red).
+    "red_max_gain": 1.5,
+    # Guided filter (refines the transmission map along object edges):
+    # radius = window size in pixels, eps = smoothness (bigger = smoother).
+    "guided_radius": 40,
+    "guided_eps": 1e-3,
+}
+
+FUSION_PARAMS = {
+    # Gamma for input 1 (> 1 darkens a little, increasing global contrast).
+    "gamma": 1.3,
+    # Unsharp-mask strength for input 2.
+    "sharpen_amount": 1.0,
+    # Small value added to every weight so no pixel gets weight 0 (paper).
+    "delta": 0.1,
+    # Final light contrast stretch after blending (v2), in percent. Fusion
+    # results looked dull/grey; stretching 1%-99% restores contrast. One
+    # stretch for all channels together, so colors do not shift.
+    "stretch_low": 1.0,
+    "stretch_high": 99.0,
+}
+
+UODD_PIPELINE_PARAMS = {
+    "clahe_clip": 2.0,        # CLAHE clip limit
+    "clahe_tile": 8,          # CLAHE grid: 8x8 tiles
+    "denoise_strength": 5,    # light Non-Local Means denoising
+    "sharpen_amount": 1.0,    # unsharp-mask strength
+}
+
+
+# ---------------------------------------------------------------------------
 # Small helpers
 # ---------------------------------------------------------------------------
 def to_float(img):
@@ -162,20 +210,35 @@ def gamma_correction(img, gamma=None):
 # ---------------------------------------------------------------------------
 # 5. Contrast stretching (percentile based)
 # ---------------------------------------------------------------------------
-def contrast_stretch(img, low_percent=1.0, high_percent=99.0):
-    """Stretch each channel so its values fill the whole 0-255 range.
+def contrast_stretch(img, low_percent=1.0, high_percent=99.0,
+                     per_channel=True):
+    """Stretch pixel values so they fill the whole 0-255 range.
 
-    Fixes: low contrast, and also reduces color cast.
+    Fixes: low contrast (and, with per_channel=True, also color cast).
 
-    How (for each channel B, G, R separately):
+    How:
       1. Find the value below which low_percent of pixels lie (low) and the
          value below which high_percent lie (high). Using percentiles
          instead of min/max ignores a few extreme pixels (noise, glare).
       2. Map  low -> 0  and  high -> 255  linearly; everything in between
          is spread out evenly.
-    Because each channel is stretched on its own, a weak red channel is
-    stretched more than green, which also balances the colors.
+
+    per_channel=True:  each channel B, G, R gets its own low/high. A weak red
+                       channel is stretched more than green, which also
+                       balances the colors (changes the color!).
+    per_channel=False: one low/high for all three channels together, so all
+                       channels get the SAME mapping. Contrast increases but
+                       the color balance stays the same. Use this after white
+                       balance, so the cast does not come back.
     """
+    if not per_channel:
+        low, high = np.percentile(img, [low_percent, high_percent])
+        if high - low < 1:
+            return img.copy()
+        f = img.astype(np.float32)
+        return np.clip((f - low) * 255.0 / (high - low), 0,
+                       255).astype(np.uint8)
+
     out = np.empty_like(img)
     for c in range(3):
         ch = img[:, :, c].astype(np.float32)
@@ -265,7 +328,13 @@ def guided_filter(guide, src, radius=40, eps=1e-3):
     return box(a) * guide + box(b)
 
 
-def dehaze_udcp(img, patch=15, omega=0.95, t_min=0.1, radius=40, eps=1e-3):
+def dehaze_udcp(img,
+                patch=DEHAZE_PARAMS["patch"],
+                omega=DEHAZE_PARAMS["omega"],
+                t_min=DEHAZE_PARAMS["t_min"],
+                red_max_gain=DEHAZE_PARAMS["red_max_gain"],
+                radius=DEHAZE_PARAMS["guided_radius"],
+                eps=DEHAZE_PARAMS["guided_eps"]):
     """Remove haze with the Underwater Dark Channel Prior (Drews et al. 2013).
 
     Fixes: haze (low contrast, foggy veil caused by light scattering).
@@ -292,8 +361,11 @@ def dehaze_udcp(img, patch=15, omega=0.95, t_min=0.1, radius=40, eps=1e-3):
          follow the real object edges, which prevents halos.
       5. Recover the scene by solving the model for J:
              J = (I - A) / max(t, t_min) + A
-         t_min (0.1) avoids dividing by ~0, which would explode noise in
+         t_min (0.2) avoids dividing by ~0, which would explode noise in
          very hazy areas.
+      6. Limit red: keep the dehazed G and B, but red may be at most
+         red_max_gain (1.5x) its original value. t was estimated from G and
+         B only, so it is wrong for red; without this limit red explodes.
 
     Note: UDCP removes haze but does not fully fix the color cast; it is
     usually combined with white balance.
@@ -320,6 +392,9 @@ def dehaze_udcp(img, patch=15, omega=0.95, t_min=0.1, radius=40, eps=1e-3):
     # Step 5: recover the haze-free image
     t = np.maximum(t, t_min)[:, :, None]
     j = (i - a_light) / t + a_light
+
+    # Step 6: red may not grow more than red_max_gain times (R = channel 2)
+    j[:, :, 2] = np.minimum(j[:, :, 2], i[:, :, 2] * red_max_gain)
     return to_uint8(j)
 
 
@@ -394,7 +469,13 @@ def collapse_pyramid(pyr):
     return img
 
 
-def fusion(img, gamma=1.3, sharpen_amount=1.0, levels=None, delta=0.1):
+def fusion(img,
+           gamma=FUSION_PARAMS["gamma"],
+           sharpen_amount=FUSION_PARAMS["sharpen_amount"],
+           levels=None,
+           delta=FUSION_PARAMS["delta"],
+           stretch_low=FUSION_PARAMS["stretch_low"],
+           stretch_high=FUSION_PARAMS["stretch_high"]):
     """Multi-scale fusion (Ancuti et al., "Color Balance and Fusion for
     Underwater Image Enhancement", 2018).
 
@@ -426,6 +507,12 @@ def fusion(img, gamma=1.3, sharpen_amount=1.0, levels=None, delta=0.1):
            - at every level: fused = sum(weight_level * input_level)
            - collapse the fused pyramid back into one image.
          Large-scale features are blended smoothly, fine details sharply.
+      6. Light contrast stretch (1%-99%). Blending two inputs averages them,
+         which leaves the result a bit dull/grey; the stretch restores
+         the full 0-255 range (our addition, not from the paper).
+         The SAME stretch is used for all three channels (per_channel=False):
+         stretching each channel separately brought the color cast back
+         (e.g. UDD turned red, RUOD turned cyan).
     """
     # Step 1: white balance
     wb = white_balance_grayworld(img)
@@ -456,7 +543,11 @@ def fusion(img, gamma=1.3, sharpen_amount=1.0, levels=None, delta=0.1):
         blended = [l * g[:, :, None] for l, g in zip(lap, gw)]
         fused = blended if fused is None else [
             f + b for f, b in zip(fused, blended)]
-    return to_uint8(collapse_pyramid(fused))
+    fused_img = to_uint8(collapse_pyramid(fused))
+
+    # Step 6: light percentile contrast stretch
+    return contrast_stretch(fused_img, stretch_low, stretch_high,
+                            per_channel=False)
 
 
 # ---------------------------------------------------------------------------
@@ -473,10 +564,11 @@ def uodd_pipeline(img):
       3. Light denoising removes noise (and noise boosted by CLAHE)...
       4. ...before sharpening, so sharpening boosts details, not noise.
     """
+    p = UODD_PIPELINE_PARAMS
     out = white_balance_grayworld(img)
-    out = clahe(out, clip_limit=2.0, tile_size=8)
-    out = denoise(out, strength=5)
-    return sharpen(out, amount=1.0)
+    out = clahe(out, clip_limit=p["clahe_clip"], tile_size=p["clahe_tile"])
+    out = denoise(out, strength=p["denoise_strength"])
+    return sharpen(out, amount=p["sharpen_amount"])
 
 
 def udd_pipeline(img):

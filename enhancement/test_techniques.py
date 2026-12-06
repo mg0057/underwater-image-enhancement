@@ -9,6 +9,7 @@ and prints how long each technique took and a quick check of every output
 Run:  python test_techniques.py   (works from any folder)
 """
 
+import textwrap
 import time
 from pathlib import Path
 
@@ -27,6 +28,12 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DATASETS_DIR = SCRIPT_DIR.parent / "datasets"
 OUT_DIR = SCRIPT_DIR / "figures" / "techniques_test"
 
+# Added to the figure file names. v1 (no suffix) = first version of the
+# techniques; "_v2" = after fixing UDCP over-correction and adding limits to
+# the adaptive pipeline. Old figures are kept for the before/after in the
+# report. Change this for the next version.
+FIGURE_SUFFIX = "_v2"
+
 # One test image per dataset, chosen to show that dataset's main problems
 # (see problems.csv from Task 1).
 TEST_IMAGES = {
@@ -44,8 +51,8 @@ TECHNIQUES = [
     ("Contrast stretch (1-99%)", T.contrast_stretch),
     ("Denoise (NL-means, h=5)", T.denoise),
     ("Sharpen (unsharp, amount 1)", T.sharpen),
-    ("Dehaze (UDCP + guided filter)", T.dehaze_udcp),
-    ("Fusion (Ancuti)", T.fusion),
+    ("Dehaze (UDCP + guided filter,\nred <= 1.5x, t_min 0.2)", T.dehaze_udcp),
+    ("Fusion (Ancuti)\n+ 1-99% stretch (all channels)", T.fusion),
     ("UODD pipeline\nWB > CLAHE > Denoise > Sharpen", T.uodd_pipeline),
     ("UDD pipeline\nFusion", T.udd_pipeline),
 ]
@@ -96,13 +103,18 @@ def run_dataset(dataset, filename):
         ax.axis("off")
     ax_text = fig.add_subplot(grid[2, 3:])
     ax_text.axis("off")
-    ax_text.text(0.02, 0.95, f"{PIPELINE_NAME} - steps:\n\n"
-                 + "\n".join(f"- {s}" for s in steps),
-                 va="top", ha="left", fontsize=8.5, family="monospace",
+    # Long step descriptions are wrapped so they stay inside the figure.
+    wrapped = "\n".join(
+        textwrap.fill(s, width=78, initial_indent="- ",
+                      subsequent_indent="  ")
+        for s in steps)
+    ax_text.text(0.02, 0.95, f"{PIPELINE_NAME} - steps:\n\n" + wrapped,
+                 va="top", ha="left", fontsize=8, family="monospace",
                  transform=ax_text.transAxes)
-    fig.suptitle(f"{dataset} - {filename}: all techniques and pipelines",
+    fig.suptitle(f"{dataset} - {filename}: all techniques and pipelines"
+                 f" ({FIGURE_SUFFIX.strip('_') or 'v1'})",
                  fontsize=14)
-    out_path = OUT_DIR / f"{dataset.lower()}_techniques.png"
+    out_path = OUT_DIR / f"{dataset.lower()}_techniques{FIGURE_SUFFIX}.png"
     fig.savefig(out_path, dpi=110, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"  Saved: {out_path}")

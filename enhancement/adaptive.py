@@ -14,10 +14,12 @@ applied or skipped, e.g.
 Order of the steps (and why):
     1. UDCP dehaze      - the haze model describes the raw underwater image,
                           so it is removed before colors are changed.
+                          Undone if it makes the image too dark (safety check).
     2. White balance    - remove the color cast.
     3. Gamma            - fix brightness before contrast, so CLAHE works on a
                           well-exposed image.
-    4. CLAHE            - fix local contrast.
+    4. CLAHE            - fix local contrast. Small JPEGs get a light
+                          bilateral filter first (see below).
     5. Denoise          - remove noise (including noise boosted by steps 1-4)
                           BEFORE sharpening, otherwise sharpening boosts it.
     6. Sharpen          - recover details last.
@@ -37,8 +39,11 @@ from techniques import (clahe, dehaze_udcp, denoise, gamma_correction,
 
 PIPELINE_NAME = "Adaptive Color Correction (Mehak)"
 
+# ---------------------------------------------------------------------------
+# THRESHOLDS: when is a step needed?
 # Same limits as THRESHOLDS in analyze.py, so a problem found in Task 1 is
 # exactly the problem fixed here.
+# ---------------------------------------------------------------------------
 THRESHOLDS = {
     "color_cast": 30,      # max - min of R, G, B means; above -> white balance
     "haze_udcp": 60,       # underwater dark channel mean; above -> dehaze
@@ -46,6 +51,40 @@ THRESHOLDS = {
     "low_contrast": 45,    # std of grayscale; below -> CLAHE
     "noise": 2.0,          # estimated noise sigma; above -> denoise
     "blur": 100,           # variance of Laplacian; below -> sharpen
+}
+
+# ---------------------------------------------------------------------------
+# PARAMS: how strong is each step, and the safety limits (v2).
+# (Dehaze settings such as t_min and red_max_gain are in DEHAZE_PARAMS in
+# techniques.py.)
+# ---------------------------------------------------------------------------
+PARAMS = {
+    # Safety check: if dehazing makes the mean brightness fall below this
+    # fraction of the brightness before dehazing, the dehaze is undone.
+    "dehaze_min_brightness_ratio": 0.7,
+
+    # Gamma is limited to this range. Without a limit, a very dark image got
+    # gamma = 0.37, which brightened it so much that JPEG blocks and noise
+    # became clearly visible.
+    "gamma_min": 0.6,
+    "gamma_max": 1.5,
+
+    # CLAHE clip limit. Lower after dehazing, because dehazing already
+    # increased the contrast, and two strong contrast steps in a row
+    # amplify artifacts.
+    "clahe_clip": 2.0,
+    "clahe_clip_after_dehaze": 1.5,
+    "clahe_tile": 8,
+
+    # Light bilateral filter before CLAHE for small JPEG images.
+    "small_image_width": 800,     # images narrower than this are "small"
+    "bilateral_diameter": 5,      # neighbourhood size in pixels (small)
+    "bilateral_sigma_color": 20,  # only differences below ~20 gray levels
+                                  # are smoothed; real edges are kept
+    "bilateral_sigma_space": 5,   # how far (in pixels) the smoothing reaches
+
+    "denoise_strength": 5,        # light Non-Local Means
+    "sharpen_amount": 1.0,        # unsharp-mask strength
 }
 
 
@@ -64,7 +103,7 @@ def measure_now(img):
     }
 
 
-def adaptive_enhance(img, thresholds=THRESHOLDS):
+def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
     """Enhance one BGR image, choosing the steps from its measurements.
 
     Returns:
@@ -73,15 +112,31 @@ def adaptive_enhance(img, thresholds=THRESHOLDS):
                 or skipped and why (with the measured value and the limit)
     """
     t = thresholds
+    p = params
     out = img.copy()
     steps = []
+    dehazed = False
 
-    # 1. Haze -> UDCP dehazing
+    # 1. Haze -> UDCP dehazing (with a brightness safety check)
     m = measure_now(out)
     if m["haze_udcp"] > t["haze_udcp"]:
-        out = dehaze_udcp(out)
-        steps.append(f"UDCP dehaze applied because haze_udcp = "
-                     f"{m['haze_udcp']:.1f} > {t['haze_udcp']}")
+        candidate = dehaze_udcp(out)
+        before = m["brightness"]
+        after = measure_now(candidate)["brightness"]
+        min_allowed = p["dehaze_min_brightness_ratio"] * before
+        if after < min_allowed:
+            # Keep `out` as it was (the dehazed candidate is thrown away).
+            steps.append(
+                f"Dehaze undone because it made the image too dark "
+                f"(haze_udcp = {m['haze_udcp']:.1f} > {t['haze_udcp']}, but "
+                f"brightness {before:.1f} -> {after:.1f}, below "
+                f"{p['dehaze_min_brightness_ratio']:.0%} of the original)")
+        else:
+            out = candidate
+            dehazed = True
+            steps.append(f"UDCP dehaze applied because haze_udcp = "
+                         f"{m['haze_udcp']:.1f} > {t['haze_udcp']} "
+                         f"(brightness {before:.1f} -> {after:.1f})")
     else:
         steps.append(f"UDCP dehaze skipped: haze_udcp = "
                      f"{m['haze_udcp']:.1f} <= {t['haze_udcp']}")
@@ -96,24 +151,47 @@ def adaptive_enhance(img, thresholds=THRESHOLDS):
         steps.append(f"White balance skipped: color cast = "
                      f"{m['color_cast']:.1f} <= {t['color_cast']}")
 
-    # 3. Too dark -> automatic gamma correction
+    # 3. Too dark -> automatic gamma correction, limited to a safe range
     m = measure_now(out)
     if m["brightness"] < t["low_brightness"]:
-        g = auto_gamma_value(out)
+        auto_g = auto_gamma_value(out)
+        g = min(max(auto_g, p["gamma_min"]), p["gamma_max"])
         out = gamma_correction(out, gamma=g)
-        steps.append(f"Gamma correction (gamma = {g:.2f}) applied because "
-                     f"brightness = {m['brightness']:.1f} < "
+        limited = (f" (auto value {auto_g:.2f} limited to "
+                   f"{p['gamma_min']}-{p['gamma_max']})" if g != auto_g else "")
+        steps.append(f"Gamma correction (gamma = {g:.2f}){limited} applied "
+                     f"because brightness = {m['brightness']:.1f} < "
                      f"{t['low_brightness']}")
     else:
         steps.append(f"Gamma correction skipped: brightness = "
                      f"{m['brightness']:.1f} >= {t['low_brightness']}")
 
-    # 4. Low contrast -> CLAHE
+    # 4. Low contrast -> (light bilateral for small JPEGs) + CLAHE
     m = measure_now(out)
     if m["contrast"] < t["low_contrast"]:
-        out = clahe(out, clip_limit=2.0, tile_size=8)
-        steps.append(f"CLAHE applied because contrast = "
-                     f"{m['contrast']:.1f} < {t['low_contrast']}")
+        # Why the bilateral filter: JPEG compresses an image in 8x8 pixel
+        # blocks, and at low quality each block becomes almost flat, with
+        # small brightness steps at the block borders. In a small image
+        # (e.g. 720x405) these blocks are large compared to the objects.
+        # CLAHE boosts small local differences - including those block
+        # steps - so the blocks become clearly visible. A bilateral filter
+        # smooths only SMALL differences (below sigma_color) and keeps big
+        # ones, so it softens the block steps but keeps real object edges.
+        # It is very light (5px, sigma 20) so details are not lost.
+        width = img.shape[1]
+        if width < p["small_image_width"]:
+            out = cv2.bilateralFilter(out, p["bilateral_diameter"],
+                                      p["bilateral_sigma_color"],
+                                      p["bilateral_sigma_space"])
+            steps.append(f"Light bilateral filter applied before CLAHE "
+                         f"because the image is small (width {width} < "
+                         f"{p['small_image_width']}) and JPEG blocks would "
+                         f"be amplified")
+        clip = p["clahe_clip_after_dehaze"] if dehazed else p["clahe_clip"]
+        out = clahe(out, clip_limit=clip, tile_size=p["clahe_tile"])
+        why_clip = " (lower clip, image already dehazed)" if dehazed else ""
+        steps.append(f"CLAHE (clip {clip}){why_clip} applied because "
+                     f"contrast = {m['contrast']:.1f} < {t['low_contrast']}")
     else:
         steps.append(f"CLAHE skipped: contrast = "
                      f"{m['contrast']:.1f} >= {t['low_contrast']}")
@@ -121,7 +199,7 @@ def adaptive_enhance(img, thresholds=THRESHOLDS):
     # 5. Noisy -> light denoising (always before sharpening)
     m = measure_now(out)
     if m["noise"] > t["noise"]:
-        out = denoise(out, strength=5)
+        out = denoise(out, strength=p["denoise_strength"])
         steps.append(f"Denoise applied because noise = "
                      f"{m['noise']:.2f} > {t['noise']}")
     else:
@@ -131,7 +209,7 @@ def adaptive_enhance(img, thresholds=THRESHOLDS):
     # 6. Blurry -> unsharp masking
     m = measure_now(out)
     if m["sharpness"] < t["blur"]:
-        out = sharpen(out, amount=1.0)
+        out = sharpen(out, amount=p["sharpen_amount"])
         steps.append(f"Sharpen applied because sharpness = "
                      f"{m['sharpness']:.1f} < {t['blur']}")
     else:
