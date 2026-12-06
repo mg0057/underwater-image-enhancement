@@ -142,7 +142,7 @@ RUOD,ruod_06.jpg,Gamma Correction,gamma,False,1.30048,1.34112,2.69497,0.13057,0.
 RUOD,ruod_06.jpg,Dehaze (UDCP),dehaze_udcp,False,1.10579,5.22849,0.63518,0.21559,0.56289,6.45654,1.63924,114.58911,112.63593,57.32366,True,True,False,False,True,False
 RUOD,ruod_06.jpg,Fusion,fusion,False,1.4797,3.02988,2.61037,0.17437,0.40222,7.48302,2.9598,35.49277,108.46441,74.87578,True,True,False,False,True,True
 RUOD,ruod_06.jpg,UODD Pipeline,uodd_pipeline,False,1.55804,2.89507,2.81201,0.18069,0.38721,7.5422,3.42113,34.42941,112.4718,69.66061,True,True,False,False,True,True
-RUOD,ruod_06.jpg,Adaptive Color Correction (Mehak),adaptive,True,1.49531,5.07483,2.2479,0.19254,0.48861,6.86839,2.10483,105.40988,111.3221,53.29701,True,True,False,False,True,True
+RUOD,ruod_06.jpg,Adaptive Color Correction (Mehak),adaptive,True,1.18643,2.97367,1.8765,0.1534,0.39799,7.47124,1.90808,35.12573,109.39194,74.45248,True,True,False,False,True,True
 RUOD,ruod_07.jpg,Original,original,False,1.41473,0.89757,1.92618,0.22952,0.31285,6.75073,2.00128,14.71914,46.66621,38.43474,,,,,,
 RUOD,ruod_07.jpg,White Balance,white_balance,False,1.41136,1.06538,1.87287,0.23166,0.30729,6.73671,2.01824,12.91916,46.20081,38.46154,True,True,False,False,True,False
 RUOD,ruod_07.jpg,Histogram Equalization,histogram_equalization,False,1.91466,0.8933,4.07518,0.19189,0.30883,6.51099,3.17574,14.1125,131.15387,74.38964,False,False,True,False,True,True
@@ -178,7 +178,7 @@ RUOD,ruod_10.jpg,Gamma Correction,gamma,False,2.02323,1.74607,4.28217,0.19844,0.
 RUOD,ruod_10.jpg,Dehaze (UDCP),dehaze_udcp,False,1.8321,7.90866,2.71521,0.22579,0.59191,6.78796,2.8243,118.28154,157.48032,34.73639,True,True,False,False,True,False
 RUOD,ruod_10.jpg,Fusion,fusion,False,2.47964,3.28704,5.78251,0.19002,0.41781,7.73553,7.25564,37.94852,115.41425,69.6117,False,False,False,True,True,True
 RUOD,ruod_10.jpg,UODD Pipeline,uodd_pipeline,False,2.30544,2.71583,5.61395,0.15972,0.38564,7.62829,9.37088,32.79924,115.7899,61.17869,False,False,False,True,True,True
-RUOD,ruod_10.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.35003,3.86005,4.93892,0.21892,0.40087,7.67342,6.22045,45.04147,129.46437,57.84131,False,True,False,True,True,True
+RUOD,ruod_10.jpg,Adaptive Color Correction (Mehak),adaptive,True,2.09031,2.77262,4.27158,0.20998,0.39775,7.63451,4.08079,33.39027,107.06576,63.1127,False,False,False,True,True,True
 UDD,udd_01.jpg,Original,original,False,2.0697,-0.27539,4.79321,0.18517,0.36099,6.2743,1.75151,65.66905,144.25654,19.97349,,,,,,
 UDD,udd_01.jpg,White Balance,white_balance,False,2.30553,2.27951,4.74903,0.23463,0.16708,5.82709,2.21726,24.82302,82.18982,14.44129,True,True,False,False,True,True
 UDD,udd_01.jpg,Histogram Equalization,histogram_equalization,False,2.51466,0.13613,5.18714,0.27384,0.45229,7.58763,5.60724,66.0416,168.6723,65.99582,True,True,False,True,True,True

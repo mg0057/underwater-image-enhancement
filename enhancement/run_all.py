@@ -406,6 +406,49 @@ def plot_comparison(df, ds):
     plt.close(fig)
 
 
+def plot_uodd_main_choice(df):
+    """All 10 UODD images x the 4 strongest candidates for UODD's main
+    technique, with UIQM under each, to choose the main technique by eye."""
+    ds = "UODD"
+    cols = [("original", "Original"), ("uodd_pipeline", "UODD Pipeline"),
+            ("fusion", "Fusion"), ("adaptive", "Adaptive (Mehak)"),
+            ("clahe", "CLAHE")]
+    names = sorted(df[df["dataset"] == ds]["image"].unique())
+    fig, axes = plt.subplots(len(names), len(cols),
+                             figsize=(3.3 * len(cols), 2.55 * len(names)))
+    for r, name in enumerate(names):
+        rows = df[(df["dataset"] == ds) & (df["image"] == name)]
+        u0 = rows[rows["slug"] == "original"]["uiqm"].iloc[0]
+        u_all = {s: rows[rows["slug"] == s]["uiqm"].iloc[0] for s, _ in cols}
+        best = max((s for s, _ in cols[1:]), key=lambda s: u_all[s])
+        for c, (slug, title) in enumerate(cols):
+            ax = axes[r, c]
+            ax.imshow(read_web_image(ds, slug, name))
+            ax.set_xticks([])
+            ax.set_yticks([])
+            for sp in ax.spines.values():
+                sp.set_visible(False)
+            if r == 0:
+                ax.set_title(title, fontsize=11, color=TEXT)
+            if c == 0:
+                ax.set_ylabel(name, fontsize=9, color=TEXT)
+            u = u_all[slug]
+            text = f"UIQM {u:.2f}"
+            if slug != "original":
+                text += f" ({u - u0:+.2f})"
+            if slug == best:
+                text += "  highest"
+            ax.set_xlabel(text, fontsize=8.5,
+                          color=TEXT if slug == best else TEXT2,
+                          fontweight="bold" if slug == best else "normal")
+    fig.suptitle("UODD: choosing the main technique by eye "
+                 "(UIQM under each image; 'highest' = best UIQM in the row)",
+                 fontsize=13, color=TEXT)
+    fig.tight_layout(rect=(0, 0, 1, 0.985))
+    fig.savefig(FIG_DIR / "uodd_main_choice.png", dpi=100, facecolor="white")
+    plt.close(fig)
+
+
 def plot_uiqm_bars(summary, ds):
     """Average UIQM per technique; main technique highlighted, original as
     a dashed reference line."""
@@ -474,6 +517,7 @@ def main():
     for ds in DATASETS:
         plot_comparison(df, ds)
         plot_uiqm_bars(summary, ds)
+    plot_uodd_main_choice(df)
 
     print_summary(summary)
     print("\nBest technique per dataset (highest mean UIQM):")

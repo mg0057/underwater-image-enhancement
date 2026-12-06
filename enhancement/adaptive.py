@@ -14,6 +14,8 @@ applied or skipped, e.g.
 Order of the steps (and why):
     1. UDCP dehaze      - the haze model describes the raw underwater image,
                           so it is removed before colors are changed.
+                          Only if haze is high AND contrast is low (clear
+                          open water can look "hazy" to UDCP).
                           Undone if it makes the image too dark (safety check).
     2. White balance    - remove the color cast.
     3. Gamma            - fix brightness before contrast, so CLAHE works on a
@@ -146,8 +148,29 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
     dehazed = False
 
     # 1. Haze -> UDCP dehazing (with a brightness safety check)
+    #
+    # Dehaze only if haze_udcp is high AND contrast is low (the same
+    # low_contrast threshold used for CLAHE). Real haze is a foggy veil over
+    # the whole scene, so it always LOWERS contrast. A high UDCP value with
+    # good contrast comes from bright open water instead: large areas of
+    # bright blue/green water have high G and B everywhere, which UDCP reads
+    # as haze (false positive). Dehazing such clear images over-processes
+    # them (grainy, wrongly colored water).
+    # Effect on the 10 RUOD samples: ruod_06 (contrast 69.5) and ruod_10
+    # (turtles, contrast 49.2) are now skipped. The hazy ruod_05 (20.5) is
+    # still dehazed; ruod_08 (28.1) passes this rule but the brightness
+    # safety check below undoes its dehaze (as before). ruod_04 (diver in
+    # clear blue water) is a borderline case: its contrast is 44.5, just
+    # below 45, so it is still dehazed.
     m = measure_now(out)
-    if m["haze_udcp"] > t["haze_udcp"]:
+    haze_high = m["haze_udcp"] > t["haze_udcp"]
+    contrast_low = m["contrast"] < t["low_contrast"]
+    if haze_high and not contrast_low:
+        steps.append(f"Dehaze skipped: haze_udcp = {m['haze_udcp']:.1f} > "
+                     f"{t['haze_udcp']} but contrast = {m['contrast']:.1f} "
+                     f">= {t['low_contrast']}, so the brightness comes from "
+                     f"open water, not haze")
+    elif haze_high:
         candidate = dehaze_udcp(out, omega=p["dehaze_omega"],
                                 t_min=p["dehaze_t_min"])
         before = m["brightness"]
@@ -165,7 +188,8 @@ def adaptive_enhance(img, thresholds=THRESHOLDS, params=PARAMS):
             dehazed = True
             steps.append(f"UDCP dehaze (omega {p['dehaze_omega']}) applied "
                          f"because haze_udcp = {m['haze_udcp']:.1f} > "
-                         f"{t['haze_udcp']} "
+                         f"{t['haze_udcp']} and contrast = "
+                         f"{m['contrast']:.1f} < {t['low_contrast']} "
                          f"(brightness {before:.1f} -> {after:.1f})")
     else:
         steps.append(f"UDCP dehaze skipped: haze_udcp = "

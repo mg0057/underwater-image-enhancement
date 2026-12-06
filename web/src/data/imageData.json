@@ -823,7 +823,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 107.2 > 60 (brightness 156.7 -> 127.9)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 107.2 > 60 and contrast = 35.6 < 45 (brightness 156.7 -> 127.9)",
                 "White balance applied because color cast = 82.4 > 30",
                 "Gamma correction skipped: brightness = 116.6 >= 100",
                 "CLAHE skipped: contrast = 51.2 >= 45",
@@ -1074,7 +1074,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.3 > 60 (brightness 132.8 -> 105.0)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.3 > 60 and contrast = 44.4 < 45 (brightness 132.8 -> 105.0)",
                 "White balance applied because color cast = 74.0 > 30",
                 "Gamma correction (gamma = 0.60) (auto value 0.54 limited to 0.6-1.5) applied because brightness = 96.6 < 100",
                 "CLAHE skipped: contrast = 57.0 >= 45",
@@ -1324,7 +1324,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 74.8 > 60 (brightness 117.9 -> 85.8)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 74.8 > 60 and contrast = 32.1 < 45 (brightness 117.9 -> 85.8)",
                 "White balance applied because color cast = 37.0 > 30",
                 "Gamma correction (gamma = 0.60) (auto value 0.52 limited to 0.6-1.5) applied because brightness = 84.6 < 100",
                 "Light bilateral filter applied before CLAHE because the image is small (width 400 < 800) and JPEG blocks would be amplified",
@@ -2331,7 +2331,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 90.0 > 60 (brightness 144.4 -> 120.3)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 90.0 > 60 and contrast = 9.8 < 45 (brightness 144.4 -> 120.3)",
                 "White balance applied because color cast = 74.6 > 30",
                 "Gamma correction (gamma = 0.60) (auto value 0.59 limited to 0.6-1.5) applied because brightness = 95.1 < 100",
                 "Light bilateral filter applied before CLAHE because the image is small (width 400 < 800) and JPEG blocks would be amplified",
@@ -3636,7 +3636,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 117.0 > 60 (brightness 222.1 -> 215.0)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 117.0 > 60 and contrast = 44.5 < 45 (brightness 222.1 -> 215.0)",
                 "White balance applied because color cast = 205.6 > 30",
                 "Gamma correction skipped: brightness = 118.2 >= 100",
                 "CLAHE skipped: contrast = 48.4 >= 45",
@@ -3886,7 +3886,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 116.0 > 60 (brightness 152.5 -> 134.0)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 116.0 > 60 and contrast = 20.5 < 45 (brightness 152.5 -> 134.0)",
                 "White balance applied because color cast = 49.1 > 30",
                 "Gamma correction skipped: brightness = 122.9 >= 100",
                 "CLAHE (clip 1.5) (lower clip, image already dehazed) applied because contrast = 31.5 < 45",
@@ -4117,16 +4117,16 @@
               "path": "/images/ruod/adaptive/ruod_06.jpg",
               "isMain": true,
               "metrics": {
-                "uiqm": 1.4953,
-                "uicm": 5.0748,
-                "uism": 2.2479,
-                "uiconm": 0.1925,
-                "uciqe": 0.4886,
-                "entropy": 6.8684,
-                "avg_gradient": 2.1048,
-                "colorfulness": 105.4099,
-                "brightness": 111.3221,
-                "contrast": 53.297
+                "uiqm": 1.1864,
+                "uicm": 2.9737,
+                "uism": 1.8765,
+                "uiconm": 0.1534,
+                "uciqe": 0.398,
+                "entropy": 7.4712,
+                "avg_gradient": 1.9081,
+                "colorfulness": 35.1257,
+                "brightness": 109.3919,
+                "contrast": 74.4525
               },
               "improved": {
                 "color": "Improved",
@@ -4137,12 +4137,12 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.9 > 60 (brightness 137.5 -> 114.6)",
-                "White balance applied because color cast = 109.3 > 30",
-                "Gamma correction (gamma = 0.60) (auto value 0.39 limited to 0.6-1.5) applied because brightness = 75.1 < 100",
-                "CLAHE skipped: contrast = 53.3 >= 45",
-                "Denoise skipped: noise = 0.37 <= 2.0",
-                "Sharpen skipped: sharpness = 153.3 >= 100"
+                "Dehaze skipped: haze_udcp = 87.9 > 60 but contrast = 69.5 >= 45, so the brightness comes from open water, not haze",
+                "White balance applied because color cast = 85.0 > 30",
+                "Gamma correction skipped: brightness = 109.4 >= 100",
+                "CLAHE skipped: contrast = 74.5 >= 45",
+                "Denoise skipped: noise = 0.28 <= 2.0",
+                "Sharpen skipped: sharpness = 123.6 >= 100"
               ]
             }
           ],
@@ -5118,32 +5118,32 @@
               "path": "/images/ruod/adaptive/ruod_10.jpg",
               "isMain": true,
               "metrics": {
-                "uiqm": 2.35,
-                "uicm": 3.8601,
-                "uism": 4.9389,
-                "uiconm": 0.2189,
-                "uciqe": 0.4009,
-                "entropy": 7.6734,
-                "avg_gradient": 6.2205,
-                "colorfulness": 45.0415,
-                "brightness": 129.4644,
-                "contrast": 57.8413
+                "uiqm": 2.0903,
+                "uicm": 2.7726,
+                "uism": 4.2716,
+                "uiconm": 0.21,
+                "uciqe": 0.3977,
+                "entropy": 7.6345,
+                "avg_gradient": 4.0808,
+                "colorfulness": 33.3903,
+                "brightness": 107.0658,
+                "contrast": 63.1127
               },
               "improved": {
                 "color": "Not improved",
-                "contrast": "Improved",
+                "contrast": "Not improved",
                 "brightness": "Not improved",
                 "visibility": "Improved",
                 "sharpness": "Improved",
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 60.0 > 60 (brightness 165.1 -> 158.0)",
-                "White balance applied because color cast = 134.6 > 30",
-                "Gamma correction (gamma = 0.60) (auto value 0.55 limited to 0.6-1.5) applied because brightness = 91.6 < 100",
-                "CLAHE skipped: contrast = 57.8 >= 45",
-                "Denoise skipped: noise = 1.20 <= 2.0",
-                "Sharpen skipped: sharpness = 604.7 >= 100"
+                "Dehaze skipped: haze_udcp = 60.0 > 60 but contrast = 49.2 >= 45, so the brightness comes from open water, not haze",
+                "White balance applied because color cast = 127.0 > 30",
+                "Gamma correction skipped: brightness = 107.1 >= 100",
+                "CLAHE skipped: contrast = 63.1 >= 45",
+                "Denoise skipped: noise = 0.65 <= 2.0",
+                "Sharpen skipped: sharpness = 316.8 >= 100"
               ]
             }
           ],
@@ -6689,7 +6689,7 @@
                 "overall": "Improved"
               },
               "steps": [
-                "UDCP dehaze (omega 0.85) applied because haze_udcp = 64.9 > 60 (brightness 129.1 -> 97.6)",
+                "UDCP dehaze (omega 0.85) applied because haze_udcp = 64.9 > 60 and contrast = 31.5 < 45 (brightness 129.1 -> 97.6)",
                 "White balance applied because color cast = 45.3 > 30",
                 "Gamma correction (gamma = 0.60) (auto value 0.52 limited to 0.6-1.5) applied because brightness = 82.6 < 100",
                 "Light bilateral filter applied before CLAHE because the image is small (width 720 < 800) and JPEG blocks would be amplified",

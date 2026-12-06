@@ -24,7 +24,7 @@
     "Sharpen skipped: sharpness = 606.4 >= 100"
   ],
   "RUOD/ruod_04.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 117.0 > 60 (brightness 222.1 -> 215.0)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 117.0 > 60 and contrast = 44.5 < 45 (brightness 222.1 -> 215.0)",
     "White balance applied because color cast = 205.6 > 30",
     "Gamma correction skipped: brightness = 118.2 >= 100",
     "CLAHE skipped: contrast = 48.4 >= 45",
@@ -32,7 +32,7 @@
     "Sharpen skipped: sharpness = 1122.9 >= 100"
   ],
   "RUOD/ruod_05.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 116.0 > 60 (brightness 152.5 -> 134.0)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 116.0 > 60 and contrast = 20.5 < 45 (brightness 152.5 -> 134.0)",
     "White balance applied because color cast = 49.1 > 30",
     "Gamma correction skipped: brightness = 122.9 >= 100",
     "CLAHE (clip 1.5) (lower clip, image already dehazed) applied because contrast = 31.5 < 45",
@@ -40,12 +40,12 @@
     "Sharpen applied because sharpness = 78.0 < 100"
   ],
   "RUOD/ruod_06.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.9 > 60 (brightness 137.5 -> 114.6)",
-    "White balance applied because color cast = 109.3 > 30",
-    "Gamma correction (gamma = 0.60) (auto value 0.39 limited to 0.6-1.5) applied because brightness = 75.1 < 100",
-    "CLAHE skipped: contrast = 53.3 >= 45",
-    "Denoise skipped: noise = 0.37 <= 2.0",
-    "Sharpen skipped: sharpness = 153.3 >= 100"
+    "Dehaze skipped: haze_udcp = 87.9 > 60 but contrast = 69.5 >= 45, so the brightness comes from open water, not haze",
+    "White balance applied because color cast = 85.0 > 30",
+    "Gamma correction skipped: brightness = 109.4 >= 100",
+    "CLAHE skipped: contrast = 74.5 >= 45",
+    "Denoise skipped: noise = 0.28 <= 2.0",
+    "Sharpen skipped: sharpness = 123.6 >= 100"
   ],
   "RUOD/ruod_07.jpg": [
     "UDCP dehaze skipped: haze_udcp = 27.6 <= 60",
@@ -72,12 +72,12 @@
     "Sharpen skipped: sharpness = 293.8 >= 100"
   ],
   "RUOD/ruod_10.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 60.0 > 60 (brightness 165.1 -> 158.0)",
-    "White balance applied because color cast = 134.6 > 30",
-    "Gamma correction (gamma = 0.60) (auto value 0.55 limited to 0.6-1.5) applied because brightness = 91.6 < 100",
-    "CLAHE skipped: contrast = 57.8 >= 45",
-    "Denoise skipped: noise = 1.20 <= 2.0",
-    "Sharpen skipped: sharpness = 604.7 >= 100"
+    "Dehaze skipped: haze_udcp = 60.0 > 60 but contrast = 49.2 >= 45, so the brightness comes from open water, not haze",
+    "White balance applied because color cast = 127.0 > 30",
+    "Gamma correction skipped: brightness = 107.1 >= 100",
+    "CLAHE skipped: contrast = 63.1 >= 45",
+    "Denoise skipped: noise = 0.65 <= 2.0",
+    "Sharpen skipped: sharpness = 316.8 >= 100"
   ],
   "UDD/udd_01.jpg": [
     "UDCP dehaze skipped: haze_udcp = 47.6 <= 60",
@@ -120,7 +120,7 @@
     "Sharpen skipped: sharpness = 206.3 >= 100"
   ],
   "UDD/udd_06.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 64.9 > 60 (brightness 129.1 -> 97.6)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 64.9 > 60 and contrast = 31.5 < 45 (brightness 129.1 -> 97.6)",
     "White balance applied because color cast = 45.3 > 30",
     "Gamma correction (gamma = 0.60) (auto value 0.52 limited to 0.6-1.5) applied because brightness = 82.6 < 100",
     "Light bilateral filter applied before CLAHE because the image is small (width 720 < 800) and JPEG blocks would be amplified",
@@ -183,7 +183,7 @@
     "Sharpen skipped: sharpness = 4651.2 >= 100"
   ],
   "UODD/uodd_03.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 107.2 > 60 (brightness 156.7 -> 127.9)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 107.2 > 60 and contrast = 35.6 < 45 (brightness 156.7 -> 127.9)",
     "White balance applied because color cast = 82.4 > 30",
     "Gamma correction skipped: brightness = 116.6 >= 100",
     "CLAHE skipped: contrast = 51.2 >= 45",
@@ -191,7 +191,7 @@
     "Sharpen skipped: sharpness = 6339.2 >= 100"
   ],
   "UODD/uodd_04.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.3 > 60 (brightness 132.8 -> 105.0)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 87.3 > 60 and contrast = 44.4 < 45 (brightness 132.8 -> 105.0)",
     "White balance applied because color cast = 74.0 > 30",
     "Gamma correction (gamma = 0.60) (auto value 0.54 limited to 0.6-1.5) applied because brightness = 96.6 < 100",
     "CLAHE skipped: contrast = 57.0 >= 45",
@@ -199,7 +199,7 @@
     "Sharpen skipped: sharpness = 2477.7 >= 100"
   ],
   "UODD/uodd_05.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 74.8 > 60 (brightness 117.9 -> 85.8)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 74.8 > 60 and contrast = 32.1 < 45 (brightness 117.9 -> 85.8)",
     "White balance applied because color cast = 37.0 > 30",
     "Gamma correction (gamma = 0.60) (auto value 0.52 limited to 0.6-1.5) applied because brightness = 84.6 < 100",
     "Light bilateral filter applied before CLAHE because the image is small (width 400 < 800) and JPEG blocks would be amplified",
@@ -235,7 +235,7 @@
     "Sharpen skipped: sharpness = 187.1 >= 100"
   ],
   "UODD/uodd_09.jpg": [
-    "UDCP dehaze (omega 0.85) applied because haze_udcp = 90.0 > 60 (brightness 144.4 -> 120.3)",
+    "UDCP dehaze (omega 0.85) applied because haze_udcp = 90.0 > 60 and contrast = 9.8 < 45 (brightness 144.4 -> 120.3)",
     "White balance applied because color cast = 74.6 > 30",
     "Gamma correction (gamma = 0.60) (auto value 0.59 limited to 0.6-1.5) applied because brightness = 95.1 < 100",
     "Light bilateral filter applied before CLAHE because the image is small (width 400 < 800) and JPEG blocks would be amplified",
