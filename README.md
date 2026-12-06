@@ -14,9 +14,9 @@ Underwater images often suffer from color casts (blue/green tint), low contrast,
 ```
 underwater-project/
 ├── datasets/
-│   ├── UODD/            # Underwater Object Detection Dataset images
-│   ├── RUOD/            # Real-world Underwater Object Detection images
-│   └── UDD/             # Underwater Detection Dataset images
+│   ├── UODD/            # 10 samples: uodd_01.jpg … uodd_10.jpg
+│   ├── RUOD/            # 10 samples: ruod_01.jpg … ruod_10.jpg
+│   └── UDD/             # 10 samples: udd_01.jpg … udd_10.jpg
 ├── enhancement/         # Python + OpenCV enhancement code
 │   └── figures/         # Output figures and comparisons
 ├── web/                 # React web app for visualization
@@ -26,4 +26,10 @@ underwater-project/
 
 ## Datasets
 
-Dataset images are added manually to the matching folders under `datasets/`.
+Each folder under `datasets/` contains 10 sample images from the full dataset, renamed to `<dataset>_01.jpg` … `<dataset>_10.jpg`.
+
+| Dataset | Full name | Images | Details |
+|---------|-----------|--------|---------|
+| **UODD** | Underwater Object Detection Dataset | 3,194 | From the paper *"Underwater Species Detection using Channel Sharpening Attention"*; COCO-format annotations |
+| **RUOD** | Real-world Underwater Object Detection dataset | 14,000 | Real-world underwater scenes for general underwater object detection |
+| **UDD** | Underwater open-sea farm object Detection Dataset | 2,227 | 3 classes (sea cucumber, sea urchin, scallop); collected in a real open-sea farm for underwater robot picking |
